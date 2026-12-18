@@ -1,96 +1,293 @@
 package com.stevenhorner.crossword.ui
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.stevenhorner.crossword.data.Puzzles
+import com.stevenhorner.crossword.model.Difficulty
+import com.stevenhorner.crossword.model.Puzzle
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PuzzleListScreen(vm: CrosswordViewModel, onOpen: (String) -> Unit) {
     val revision by vm.revision.collectAsState()
     val summaries = remember(revision) { Puzzles.all.associate { it.id to vm.summary(it.id) } }
     val solvedCount = summaries.values.count { it?.solved == true }
+    val total = Puzzles.all.size
+    // Resume a puzzle in progress first, otherwise start the first unsolved one.
+    val playId = Puzzles.all.firstOrNull { summaries[it.id]?.let { s -> !s.solved && s.progress > 0f } == true }?.id
+        ?: Puzzles.all.firstOrNull { summaries[it.id]?.solved != true }?.id
+    val resuming = playId != null && (summaries[playId]?.progress ?: 0f) > 0f
 
-    Scaffold(
-        topBar = { TopAppBar(title = { Text("Crossword") }) },
-    ) { padding ->
+    Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         LazyColumn(
             contentPadding = PaddingValues(
                 start = 16.dp, end = 16.dp,
-                top = padding.calculateTopPadding() + 8.dp,
-                bottom = padding.calculateBottomPadding() + 16.dp,
+                top = padding.calculateTopPadding() + 12.dp,
+                bottom = padding.calculateBottomPadding() + 24.dp,
             ),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item {
                 Text(
-                    "$solvedCount of ${Puzzles.all.size} solved",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    "Crossword",
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
                 )
             }
-            items(Puzzles.all, key = { it.id }) { puzzle ->
-                val summary = summaries[puzzle.id]
-                Card(onClick = { onOpen(puzzle.id) }, modifier = Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(16.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
-                                Text(puzzle.title, style = MaterialTheme.typography.titleMedium)
-                                Text(
-                                    "${puzzle.width}×${puzzle.height} · ${puzzle.difficulty.label}",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            when {
-                                summary?.solved == true -> {
-                                    Text(formatTime(summary.seconds), style = MaterialTheme.typography.bodyMedium)
-                                    Spacer(Modifier.width(8.dp))
-                                    Icon(
-                                        Icons.Filled.CheckCircle, contentDescription = "Solved",
-                                        tint = if (summary.usedReveal) MaterialTheme.colorScheme.outline
-                                        else MaterialTheme.colorScheme.primary,
-                                    )
-                                }
-                                summary != null && summary.progress > 0f ->
-                                    Text("In progress", style = MaterialTheme.typography.bodyMedium)
-                            }
-                        }
-                        if (summary != null && !summary.solved && summary.progress > 0f) {
-                            Spacer(Modifier.padding(top = 8.dp))
-                            LinearProgressIndicator(
-                                progress = { summary.progress },
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
+            item {
+                HeroCard(
+                    solved = solvedCount, total = total,
+                    playLabel = when {
+                        playId == null -> null
+                        resuming -> "Continue: ${Puzzles.byId(playId)?.title}"
+                        else -> "Play: ${Puzzles.byId(playId)?.title}"
+                    },
+                    onPlay = { playId?.let(onOpen) },
+                )
+            }
+            for (difficulty in Difficulty.entries) {
+                val group = Puzzles.all.filter { it.difficulty == difficulty }
+                if (group.isEmpty()) continue
+                item(key = "header-${difficulty.name}") {
+                    SectionHeader(difficulty, group.count { summaries[it.id]?.solved == true }, group.size)
+                }
+                items(group, key = { it.id }) { puzzle ->
+                    PuzzleCard(puzzle, summaries[puzzle.id], onClick = { onOpen(puzzle.id) })
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeroCard(solved: Int, total: Int, playLabel: String?, onPlay: () -> Unit) {
+    val fraction by animateFloatAsState(
+        targetValue = if (total == 0) 0f else solved.toFloat() / total,
+        animationSpec = tween(800),
+        label = "progress",
+    )
+    val cs = MaterialTheme.colorScheme
+    val dark = isSystemInDarkTheme()
+    val heroBg = if (dark) cs.primaryContainer else cs.primary
+    val onHero = if (dark) cs.onPrimaryContainer else cs.onPrimary
+    val accent = if (dark) cs.tertiary else cs.tertiaryContainer
+    val onAccent = if (dark) Color(0xFF2E1A00) else cs.onTertiaryContainer
+    Card(
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = heroBg),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(20.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(contentAlignment = Alignment.Center, modifier = Modifier.size(84.dp)) {
+                    val track = onHero.copy(alpha = 0.2f)
+                    val arc = accent
+                    Canvas(Modifier.size(84.dp)) {
+                        val stroke = 9.dp.toPx()
+                        val inset = stroke / 2
+                        val arcSize = Size(size.width - stroke, size.height - stroke)
+                        drawArc(track, 0f, 360f, false, Offset(inset, inset), arcSize, style = Stroke(stroke))
+                        drawArc(
+                            arc, -90f, 360f * fraction, false, Offset(inset, inset), arcSize,
+                            style = Stroke(stroke, cap = StrokeCap.Round),
+                        )
+                    }
+                    Text(
+                        "$solved/$total",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = onHero,
+                    )
+                }
+                Spacer(Modifier.width(18.dp))
+                Column {
+                    Text(
+                        when {
+                            solved == total -> "All puzzles solved!"
+                            solved == 0 -> "Ready to play?"
+                            else -> "Nice progress"
+                        },
+                        style = MaterialTheme.typography.titleLarge,
+                        color = onHero,
+                    )
+                    Text(
+                        "$solved of $total puzzles solved",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = onHero.copy(alpha = 0.8f),
+                    )
+                }
+            }
+            if (playLabel != null) {
+                Spacer(Modifier.height(16.dp))
+                Button(
+                    onClick = onPlay,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = accent,
+                        contentColor = onAccent,
+                    ),
+                    modifier = Modifier.fillMaxWidth().height(50.dp),
+                ) {
+                    Icon(Icons.Filled.PlayArrow, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(playLabel, style = MaterialTheme.typography.titleSmall, maxLines = 1)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SectionHeader(difficulty: Difficulty, solved: Int, total: Int) {
+    val color = difficultyColor(difficulty)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.padding(start = 4.dp, top = 14.dp, bottom = 2.dp),
+    ) {
+        Box(Modifier.size(10.dp).background(color, CircleShape))
+        Spacer(Modifier.width(8.dp))
+        Text(
+            difficulty.label.uppercase(),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = color,
+        )
+        Spacer(Modifier.weight(1f))
+        Text(
+            "$solved/$total",
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun difficultyColor(d: Difficulty): Color = when (d) {
+    Difficulty.EASY -> CrosswordTheme.colors.easy
+    Difficulty.MEDIUM -> CrosswordTheme.colors.medium
+    Difficulty.HARD -> CrosswordTheme.colors.hard
+}
+
+@Composable
+private fun PuzzleCard(puzzle: Puzzle, summary: PuzzleSummary?, onClick: () -> Unit) {
+    val extra = CrosswordTheme.colors
+    val solved = summary?.solved == true
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            GridThumbnail(puzzle, summary)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(puzzle.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    when {
+                        solved -> "Solved in ${formatTime(summary!!.seconds)}"
+                        summary != null && summary.progress > 0f ->
+                            "${(summary.progress * 100).toInt()}% filled · ${formatTime(summary.seconds)}"
+                        else -> "${puzzle.width}×${puzzle.height} · Not started"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (solved) extra.success else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (solved) {
+                val stars = starsFor(summary!!.revealed)
+                Row {
+                    repeat(3) { i ->
+                        Icon(
+                            Icons.Filled.Star, contentDescription = null,
+                            tint = if (i < stars) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.outlineVariant,
+                            modifier = Modifier.size(18.dp),
+                        )
                     }
                 }
             }
+        }
+    }
+}
+
+/** Tiny picture of the grid: black squares, filled cells shaded, all green when solved. */
+@Composable
+private fun GridThumbnail(puzzle: Puzzle, summary: PuzzleSummary?) {
+    val extra = CrosswordTheme.colors
+    val dark = isSystemInDarkTheme()
+    val empty = if (dark) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainer
+    val filled = if (dark) MaterialTheme.colorScheme.primary.copy(alpha = 0.6f) else MaterialTheme.colorScheme.primaryContainer
+    val solvedColor = extra.successContainer
+    val solution = remember(puzzle.id) { puzzle.rows.joinToString("") }
+    val letters = summary?.letters?.takeIf { it.length == solution.length }
+    val solved = summary?.solved == true
+    Canvas(
+        Modifier
+            .size(56.dp)
+            .background(extra.block, RoundedCornerShape(8.dp))
+            .padding(3.dp),
+    ) {
+        val cw = size.width / puzzle.width
+        val ch = size.height / puzzle.height
+        val gap = 1.dp.toPx()
+        for (i in solution.indices) {
+            if (solution[i] == '#') continue
+            val r = i / puzzle.width
+            val c = i % puzzle.width
+            val color = when {
+                solved -> solvedColor
+                letters != null && letters[i] != ' ' -> filled
+                else -> empty
+            }
+            drawRoundRect(
+                color,
+                topLeft = Offset(c * cw + gap / 2, r * ch + gap / 2),
+                size = Size(cw - gap, ch - gap),
+                cornerRadius = CornerRadius(1.5.dp.toPx()),
+            )
         }
     }
 }

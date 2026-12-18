@@ -14,7 +14,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /** Summary shown on the puzzle list. */
-data class PuzzleSummary(val progress: Float, val solved: Boolean, val seconds: Long, val usedReveal: Boolean)
+data class PuzzleSummary(
+    val progress: Float,
+    val solved: Boolean,
+    val seconds: Long,
+    val revealed: Int,
+    val letters: String,
+)
 
 class CrosswordViewModel(app: Application) : AndroidViewModel(app) {
     private val store = ProgressStore(app)
@@ -34,7 +40,24 @@ class CrosswordViewModel(app: Application) : AndroidViewModel(app) {
         val s = store.load(puzzleId) ?: return null
         val g = CrosswordGame(layouts.getValue(puzzleId))
         if (s.letters.length != g.layout.size) return null
-        return PuzzleSummary(g.progress(s), s.solved, s.elapsedSeconds, s.revealed.isNotEmpty())
+        return PuzzleSummary(g.progress(s), s.solved, s.elapsedSeconds, s.revealed.size, s.letters)
+    }
+
+    fun solvedCount(): Int = Puzzles.all.count { store.load(it.id)?.solved == true }
+
+    /** The next unsolved puzzle after [currentId], wrapping around; null if all are solved. */
+    fun nextUnsolvedId(currentId: String): String? {
+        val all = Puzzles.all
+        val start = all.indexOfFirst { it.id == currentId }
+        return (1..all.size).map { all[(start + it) % all.size] }
+            .firstOrNull { it.id != currentId && store.load(it.id)?.solved != true }?.id
+    }
+
+    fun openNext() {
+        val current = _state.value?.puzzleId ?: return
+        val next = nextUnsolvedId(current) ?: return
+        close()
+        open(next)
     }
 
     fun open(puzzleId: String) {
