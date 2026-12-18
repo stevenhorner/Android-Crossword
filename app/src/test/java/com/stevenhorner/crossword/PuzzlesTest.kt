@@ -2,6 +2,7 @@ package com.stevenhorner.crossword
 
 import com.stevenhorner.crossword.data.Puzzles
 import com.stevenhorner.crossword.model.Layout
+import com.stevenhorner.crossword.model.PuzzleValidator
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -21,6 +22,13 @@ class PuzzlesTest {
             assertEquals("${p.id}: duplicate answers", answers.size, answers.toSet().size)
             assertEquals("${p.id}: unused clues", p.clues.keys, answers.toSet())
             assertTrue("${p.id}: letters only", layout.solution.all { it == '#' || it in 'A'..'Z' })
+        }
+    }
+
+    @Test
+    fun everyPuzzlePassesTheValidator() {
+        for (p in Puzzles.all) {
+            assertEquals("${p.id}: ${PuzzleValidator.problems(p)}", emptyList<String>(), PuzzleValidator.problems(p))
         }
     }
 

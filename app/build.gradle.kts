@@ -12,8 +12,15 @@ android {
         applicationId = "com.stevenhorner.crossword"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
+
+        // Extra puzzles are downloaded from this file on the main branch (see puzzles/README.md).
+        buildConfigField(
+            "String",
+            "FEED_URL",
+            "\"https://raw.githubusercontent.com/stevenhorner/Android-Crossword/main/puzzles/feed.json\"",
+        )
     }
 
     buildTypes {
@@ -32,6 +39,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -49,4 +57,11 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
 
     testImplementation("junit:junit:4.13.2")
+    // Android's org.json is stubbed in local unit tests; use the real library there.
+    testImplementation("org.json:json:20250517")
+}
+
+// FeedFileTest reads the puzzle feed, so re-run tests whenever it changes.
+tasks.withType<Test>().configureEach {
+    inputs.file(rootProject.file("puzzles/feed.json")).withPropertyName("puzzleFeed")
 }

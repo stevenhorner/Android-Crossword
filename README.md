@@ -4,7 +4,7 @@ A crossword puzzle app for Android, built with Kotlin and Jetpack Compose.
 
 ## Features
 
-- 25 built-in puzzles: 19 quick 5×5 minis and 6 bigger 7×7 grids, grouped into Easy, Medium and Hard
+- 25 built-in puzzles (19 quick 5×5 minis and 6 bigger 7×7 grids), plus more downloaded from a puzzle feed, grouped into Easy, Medium and Hard
 - Tap a square to select it; tap it again (or the clue bar) to switch between Across and Down
 - Clue bar with previous/next arrows, plus full Across and Down clue lists (tap a clue to jump to it)
 - On-screen keyboard; hardware keyboards work too (letters, Backspace, Tab/Enter for next clue, Space to switch direction)
@@ -37,7 +37,13 @@ Run the unit tests (game rules, plus a check that every puzzle is valid and full
 
 ## Adding puzzles
 
-Puzzles live in `app/src/main/java/com/stevenhorner/crossword/data/Puzzles.kt`. Each one is a grid of
+**The easy way: the puzzle feed.** Add puzzles to [`puzzles/feed.json`](puzzles/feed.json) and they
+reach players without a new app build. See [`puzzles/README.md`](puzzles/README.md) for the format,
+the grid generator, and the checks that run on every pull request.
+
+**Built-in puzzles** ship inside the app and work offline from the first launch.
+
+They live in `app/src/main/java/com/stevenhorner/crossword/data/Puzzles.kt`. Each one is a grid of
 rows (`#` for a black square) and a map from each answer word to its clue. Numbering and entries are
 worked out from the grid, and `PuzzlesTest` fails if any answer is missing a clue or a clue goes unused.
 
@@ -56,5 +62,9 @@ Puzzle(
 | `model/Puzzle.kt` | Puzzle definition, `Layout` (numbering and entries) |
 | `game/CrosswordGame.kt` | Pure game rules: selection, typing, check, reveal |
 | `data/Puzzles.kt` | Built-in puzzles |
+| `data/FeedParser.kt`, `data/PuzzleRepository.kt` | Downloads, checks and caches the puzzle feed |
+| `model/PuzzleValidator.kt` | Checks a puzzle is playable |
 | `data/ProgressStore.kt` | Saves progress in SharedPreferences |
+| `puzzles/feed.json` | The puzzle feed |
+| `tools/gridgen/` | Grid generator for new puzzles |
 | `ui/` | Compose screens and the ViewModel |

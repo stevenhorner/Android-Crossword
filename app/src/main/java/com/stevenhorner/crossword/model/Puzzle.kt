@@ -1,5 +1,7 @@
 package com.stevenhorner.crossword.model
 
+import java.time.LocalDate
+
 /**
  * A crossword puzzle definition.
  *
@@ -13,6 +15,8 @@ data class Puzzle(
     val difficulty: Difficulty,
     val rows: List<String>,
     val clues: Map<String, String>,
+    /** When the puzzle was published in the feed; null for built-in puzzles. */
+    val added: LocalDate? = null,
 ) {
     val height: Int get() = rows.size
     val width: Int get() = rows.first().length
