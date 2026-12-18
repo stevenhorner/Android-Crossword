@@ -2,6 +2,13 @@
 
 A crossword puzzle app for Android, built with Kotlin and Jetpack Compose.
 
+<p align="center">
+  <img src="docs/screenshots/list.png" width="200" alt="Puzzle list with a progress ring, puzzles grouped by difficulty, and star ratings">
+  <img src="docs/screenshots/playing.png" width="200" alt="Solving a 5×5 puzzle: the current word is highlighted, with its clue shown above the keyboard">
+  <img src="docs/screenshots/celebration.png" width="200" alt="The celebration after a perfect solve, with confetti, three stars and the solve time">
+  <img src="docs/screenshots/dark.png" width="200" alt="A 7×7 puzzle in dark mode">
+</p>
+
 ## Features
 
 - 25 built-in puzzles (19 quick 5×5 minis and 6 bigger 7×7 grids), plus more downloaded from a puzzle feed, grouped into Easy, Medium and Hard
