@@ -38,17 +38,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -57,11 +54,12 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -78,11 +76,14 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import android.view.HapticFeedbackConstants
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
@@ -94,6 +95,7 @@ import com.stevenhorner.crossword.game.Scope
 import com.stevenhorner.crossword.model.Direction
 import com.stevenhorner.crossword.model.Entry
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -101,7 +103,7 @@ import kotlin.math.sin
 @Composable
 fun PuzzleScreen(vm: CrosswordViewModel, onBack: () -> Unit) {
     val state by vm.state.collectAsState()
-    val puzzles by vm.puzzles.collectAsState()
+    val settings by vm.settings.collectAsState()
     val s = state ?: return
     val game = vm.game ?: return
     val entry = game.currentEntry(s)
@@ -135,8 +137,11 @@ fun PuzzleScreen(vm: CrosswordViewModel, onBack: () -> Unit) {
         }
     }
 
-    var menuOpen by remember { mutableStateOf(false) }
-    var confirmReset by remember { mutableStateOf(false) }
+    var helpOpen by remember { mutableStateOf(false) }
+    var howToPlay by remember { mutableStateOf(false) }
+    var confirm by remember { mutableStateOf<HelpAction?>(null) }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
 
@@ -154,6 +159,8 @@ fun PuzzleScreen(vm: CrosswordViewModel, onBack: () -> Unit) {
                         Text(
                             game.layout.puzzle.title,
                             style = MaterialTheme.typography.titleLarge,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     },
                     navigationIcon = {
@@ -162,26 +169,18 @@ fun PuzzleScreen(vm: CrosswordViewModel, onBack: () -> Unit) {
                         }
                     },
                     actions = {
-                        TimerChip(s.elapsedSeconds, s.solved)
-                        IconButton(onClick = { menuOpen = true }) {
-                            Icon(Icons.Filled.MoreVert, contentDescription = "Options")
+                        if (settings.showTimer) TimerChip(s.elapsedSeconds, s.solved)
+                        if (!s.solved) {
+                            TextButton(onClick = {
+                                val message = vm.checkPuzzle()
+                                scope.launch {
+                                    snackbar.currentSnackbarData?.dismiss()
+                                    snackbar.showSnackbar(message)
+                                }
+                            }) { Text("Check", style = MaterialTheme.typography.titleMedium) }
                         }
-                        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                            listOf(
-                                "Check letter" to { vm.check(Scope.LETTER) },
-                                "Check word" to { vm.check(Scope.WORD) },
-                                "Check puzzle" to { vm.check(Scope.PUZZLE) },
-                                "Reveal letter" to { vm.reveal(Scope.LETTER) },
-                                "Reveal word" to { vm.reveal(Scope.WORD) },
-                                "Reveal puzzle" to { vm.reveal(Scope.PUZZLE) },
-                                "Reset puzzle" to { confirmReset = true },
-                            ).forEachIndexed { i, (label, action) ->
-                                if (i == 3 || i == 6) HorizontalDivider()
-                                DropdownMenuItem(
-                                    text = { Text(label) },
-                                    onClick = { menuOpen = false; action() },
-                                )
-                            }
+                        TextButton(onClick = { helpOpen = true }) {
+                            Text("Help", style = MaterialTheme.typography.titleMedium)
                         }
                     },
                 )
@@ -210,7 +209,7 @@ fun PuzzleScreen(vm: CrosswordViewModel, onBack: () -> Unit) {
                     },
                     label = "clueBar",
                 ) { solved ->
-                    if (solved) SolvedBanner(s.elapsedSeconds, s.revealed.size, onClick = { showSolved = true })
+                    if (solved) SolvedBanner(s.elapsedSeconds.takeIf { settings.showTimer }, s.revealed.size, onClick = { showSolved = true })
                     else ClueBar(
                         entry,
                         onPrev = vm::prevEntry,
@@ -223,34 +222,71 @@ fun PuzzleScreen(vm: CrosswordViewModel, onBack: () -> Unit) {
             }
         }
 
+        // Messages sit just above the keyboard so they never cover the keys.
+        SnackbarHost(
+            snackbar,
+            Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(bottom = KeyboardHeight),
+        )
+
         if (showSolved) {
-            val hasNext = vm.nextUnsolvedId(s.puzzleId) != null
+            val (solvedCount, total) = vm.levelProgress(s.puzzleId)
             SolvedOverlay(
                 puzzleTitle = game.layout.puzzle.title,
-                seconds = s.elapsedSeconds,
+                level = game.layout.puzzle.difficulty.label,
+                seconds = s.elapsedSeconds.takeIf { settings.showTimer },
                 revealed = s.revealed.size,
-                solvedCount = vm.solvedCount(),
-                total = puzzles.size,
-                hasNext = hasNext,
+                solvedCount = solvedCount,
+                total = total,
+                hasNext = vm.nextInLevel(s.puzzleId) != null,
                 onNext = { showSolved = false; vm.openNext() },
-                onAllPuzzles = { showSolved = false; onBack() },
+                onAllPuzzles = { showSolved = false; vm.showHome(); onBack() },
                 onDismiss = { showSolved = false },
             )
         }
     }
 
-    if (confirmReset) {
-        AlertDialog(
-            onDismissRequest = { confirmReset = false },
-            confirmButton = {
-                TextButton(onClick = { confirmReset = false; vm.reset() }) { Text("Reset") }
+    if (helpOpen) {
+        HelpDialog(
+            onPick = { action ->
+                helpOpen = false
+                if (action == HelpAction.HOW_TO_PLAY) howToPlay = true else confirm = action
             },
-            dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Cancel") } },
-            title = { Text("Reset puzzle?") },
-            text = { Text("This clears all your letters and the timer.") },
+            onDismiss = { helpOpen = false },
+        )
+    }
+    if (howToPlay) HowToPlayDialog(onDismiss = { howToPlay = false })
+    confirm?.let { action ->
+        val starsNote = "This may lower your stars for this puzzle."
+        val (title, message, button) = when (action) {
+            HelpAction.SHOW_LETTER -> Triple("Show this letter?", "The highlighted square will be filled in. $starsNote", "Show letter")
+            HelpAction.SHOW_WORD -> Triple("Show this answer?", "The highlighted answer, ${entry.label.toSpokenLabel()}, will be filled in. $starsNote", "Show answer")
+            HelpAction.SHOW_ALL -> Triple("Show all the answers?", "Every square will be filled in and the puzzle will be finished.", "Show all")
+            else -> Triple("Start again?", "This clears all your letters from this puzzle.", "Start again")
+        }
+        ConfirmDialog(
+            title = title,
+            message = message,
+            confirmLabel = button,
+            onConfirm = {
+                confirm = null
+                when (action) {
+                    HelpAction.SHOW_LETTER -> vm.reveal(Scope.LETTER)
+                    HelpAction.SHOW_WORD -> vm.reveal(Scope.WORD)
+                    HelpAction.SHOW_ALL -> vm.reveal(Scope.PUZZLE)
+                    else -> vm.reset()
+                }
+            },
+            onDismiss = { confirm = null },
         )
     }
 }
+
+/** "3A" becomes "3 Across", which reads better in a sentence. */
+private fun String.toSpokenLabel(): String =
+    dropLast(1) + if (endsWith("A")) " Across" else " Down"
 
 private fun handleKey(type: KeyEventType, key: Key, codePoint: Int, vm: CrosswordViewModel): Boolean {
     if (type != KeyEventType.KeyDown) return false
@@ -439,7 +475,7 @@ private fun ClueBar(entry: Entry, onPrev: () -> Unit, onNext: () -> Unit, onTogg
 }
 
 @Composable
-private fun SolvedBanner(seconds: Long, revealed: Int, onClick: () -> Unit) {
+private fun SolvedBanner(seconds: Long?, revealed: Int, onClick: () -> Unit) {
     val extra = CrosswordTheme.colors
     val stars = starsFor(revealed)
     Surface(
@@ -453,7 +489,7 @@ private fun SolvedBanner(seconds: Long, revealed: Int, onClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "Solved in ${formatTime(seconds)}",
+                if (seconds != null) "Solved in ${formatTime(seconds)}" else "Solved!",
                 style = MaterialTheme.typography.titleMedium,
                 color = extra.onSuccessContainer,
                 modifier = Modifier.weight(1f),
@@ -527,9 +563,15 @@ private fun ClueLists(
     }
 }
 
+private val KeyHeight = 56.dp
+private val KeyboardHeight = KeyHeight * 3 + 8.dp * 2 + 16.dp
+
 @Composable
 private fun Keyboard(enabled: Boolean, onKey: (Char) -> Unit, onBackspace: () -> Unit) {
     val rows = listOf("QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM")
+    val view = LocalView.current
+    // A short buzz on each key, so it's clear the tap registered (follows the phone's setting).
+    val buzz = { view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP) }
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
@@ -548,12 +590,12 @@ private fun Keyboard(enabled: Boolean, onKey: (Char) -> Unit, onBackspace: () ->
                     horizontalArrangement = Arrangement.Center,
                 ) {
                     if (index == 1) Spacer(Modifier.weight(0.5f))
-                    row.forEach { ch -> KeyButton(ch.toString(), Modifier.weight(1f), enabled) { onKey(ch) } }
+                    row.forEach { ch -> KeyButton(ch.toString(), Modifier.weight(1f), enabled) { buzz(); onKey(ch) } }
                     if (index == 1) Spacer(Modifier.weight(0.5f))
                     if (index == 2) {
                         KeyButton(
                             "⌫", Modifier.weight(1.5f), enabled,
-                            description = "Backspace", accent = true, onClick = onBackspace,
+                            description = "Backspace", accent = true, onClick = { buzz(); onBackspace() },
                         )
                     }
                 }
@@ -575,20 +617,21 @@ private fun KeyButton(
     Box(
         modifier
             .padding(horizontal = 2.5.dp)
-            .height(50.dp)
+            .height(KeyHeight)
             .shadow(1.dp, shape)
             .background(
                 if (accent) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,
                 shape,
             )
+            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f), shape)
             .clickable(enabled = enabled, onClick = onClick)
             .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             label,
-            fontSize = 19.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurface,
         )

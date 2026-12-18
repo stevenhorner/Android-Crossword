@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -36,11 +37,11 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,7 +69,8 @@ fun starsFor(revealed: Int): Int = when {
 @Composable
 fun SolvedOverlay(
     puzzleTitle: String,
-    seconds: Long,
+    level: String,
+    seconds: Long?,
     revealed: Int,
     solvedCount: Int,
     total: Int,
@@ -149,29 +151,29 @@ fun SolvedOverlay(
                         .padding(vertical = 14.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly,
                 ) {
-                    Stat(formatTime(seconds), "Time")
-                    Stat(revealed.toString(), "Revealed")
-                    Stat("$solvedCount/$total", "Solved")
+                    if (seconds != null) Stat(formatTime(seconds), "Time")
+                    Stat(revealed.toString(), "Letters shown")
+                    Stat("$solvedCount/$total", "$level done")
                 }
                 Spacer(Modifier.height(24.dp))
                 if (hasNext) {
-                    Button(onClick = onNext, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                        Text("Next puzzle", style = MaterialTheme.typography.titleMedium)
+                    Button(onClick = onNext, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                        Text("Next $level puzzle", style = MaterialTheme.typography.titleMedium)
                     }
                     Spacer(Modifier.height(10.dp))
-                    OutlinedButton(onClick = onAllPuzzles, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                        Text("All puzzles")
+                    OutlinedButton(onClick = onAllPuzzles, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                        Text("Back to home", style = MaterialTheme.typography.titleMedium)
                     }
                 } else {
                     Text(
-                        "You've solved every puzzle!",
+                        "You've finished every $level puzzle!",
                         style = MaterialTheme.typography.bodyLarge,
                         color = extra.success,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Spacer(Modifier.height(12.dp))
-                    Button(onClick = onAllPuzzles, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                        Text("All puzzles")
+                    Button(onClick = onAllPuzzles, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                        Text("Back to home", style = MaterialTheme.typography.titleMedium)
                     }
                 }
                 TextButton(onClick = onDismiss) { Text("View grid") }

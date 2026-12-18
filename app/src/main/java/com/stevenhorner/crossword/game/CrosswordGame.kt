@@ -1,6 +1,5 @@
 package com.stevenhorner.crossword.game
 
-import com.stevenhorner.crossword.model.Direction
 import com.stevenhorner.crossword.model.Entry
 import com.stevenhorner.crossword.model.Layout
 

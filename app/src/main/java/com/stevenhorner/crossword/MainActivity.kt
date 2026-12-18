@@ -10,8 +10,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.stevenhorner.crossword.ui.CrosswordTheme
 import com.stevenhorner.crossword.ui.CrosswordViewModel
+import com.stevenhorner.crossword.ui.HomeScreen
 import com.stevenhorner.crossword.ui.PuzzleListScreen
 import com.stevenhorner.crossword.ui.PuzzleScreen
+import com.stevenhorner.crossword.ui.Screen
 
 class MainActivity : ComponentActivity() {
     private val viewModel: CrosswordViewModel by viewModels()
@@ -20,15 +22,28 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            CrosswordTheme {
+            val settings by viewModel.settings.collectAsState()
+            CrosswordTheme(largeText = settings.largeText) {
                 val state by viewModel.state.collectAsState()
-                if (state == null) {
-                    PuzzleListScreen(viewModel, onOpen = viewModel::open)
-                } else {
-                    BackHandler { viewModel.close() }
-                    PuzzleScreen(viewModel, onBack = viewModel::close)
+                val screen by viewModel.screen.collectAsState()
+                when {
+                    state != null -> {
+                        BackHandler { viewModel.close() }
+                        PuzzleScreen(viewModel, onBack = viewModel::close)
+                    }
+                    screen == Screen.ALL_PUZZLES -> {
+                        BackHandler { viewModel.showHome() }
+                        PuzzleListScreen(viewModel, onOpen = viewModel::open, onBack = viewModel::showHome)
+                    }
+                    else -> HomeScreen(viewModel)
                 }
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Look for new puzzles whenever the app comes back to the front.
+        viewModel.refreshFeed()
     }
 }
