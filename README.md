@@ -4,15 +4,16 @@ A crossword puzzle app for Android, built with Kotlin and Jetpack Compose.
 
 ## Features
 
-- 10 built-in 5×5 mini crosswords (Easy, Medium and Hard)
+- 25 built-in puzzles: 19 quick 5×5 minis and 6 bigger 7×7 grids, grouped into Easy, Medium and Hard
 - Tap a square to select it; tap it again (or the clue bar) to switch between Across and Down
 - Clue bar with previous/next arrows, plus full Across and Down clue lists (tap a clue to jump to it)
 - On-screen keyboard; hardware keyboards work too (letters, Backspace, Tab/Enter for next clue, Space to switch direction)
 - Typing skips filled squares and moves to the next unfinished word
 - Check or reveal a letter, word or the whole puzzle; wrong letters are marked in red with a corner dot
 - Timer that pauses when the app is in the background
-- Progress saves automatically; the puzzle list shows what's in progress or solved
-- Material 3 theme with dynamic color (Android 12+) and dark mode
+- A celebration when you finish: the grid ripples green, then confetti, a star rating (3 stars with no reveals) and your stats, with a button straight to the next puzzle
+- Progress saves automatically; the puzzle list shows a progress ring, a thumbnail of each grid, and your stars
+- Light and dark themes
 
 ## Building
 
