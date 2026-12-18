@@ -2,16 +2,25 @@ package com.stevenhorner.crossword.ui
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.stevenhorner.crossword.BuildConfig
 import com.stevenhorner.crossword.data.ProgressStore
-import com.stevenhorner.crossword.data.Puzzles
+import com.stevenhorner.crossword.data.PuzzleRepository
 import com.stevenhorner.crossword.game.CrosswordGame
 import com.stevenhorner.crossword.game.GameState
 import com.stevenhorner.crossword.game.Scope
 import com.stevenhorner.crossword.model.Entry
 import com.stevenhorner.crossword.model.Layout
+import com.stevenhorner.crossword.model.Puzzle
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import java.io.File
+import java.time.LocalDate
 
 /** Summary shown on the puzzle list. */
 data class PuzzleSummary(
@@ -24,7 +33,20 @@ data class PuzzleSummary(
 
 class CrosswordViewModel(app: Application) : AndroidViewModel(app) {
     private val store = ProgressStore(app)
-    private val layouts = Puzzles.all.associate { it.id to Layout(it) }
+    private val repository = PuzzleRepository(
+        cacheFile = File(app.filesDir, "feed.json"),
+        download = { PuzzleRepository.httpGet(BuildConfig.FEED_URL) },
+    )
+
+    val puzzles: StateFlow<List<Puzzle>> = repository.puzzles
+
+    /** True only while a pull-to-refresh is running; the launch-time check stays silent. */
+    private val _userRefreshing = MutableStateFlow(false)
+    val userRefreshing: StateFlow<Boolean> = _userRefreshing.asStateFlow()
+
+    /** One-off messages for the list screen, e.g. "2 new puzzles". */
+    private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
+    val messages: SharedFlow<String> = _messages.asSharedFlow()
 
     var game: CrosswordGame? = null
         private set
@@ -36,20 +58,51 @@ class CrosswordViewModel(app: Application) : AndroidViewModel(app) {
     private val _revision = MutableStateFlow(0)
     val revision: StateFlow<Int> = _revision.asStateFlow()
 
-    fun summary(puzzleId: String): PuzzleSummary? {
-        val s = store.load(puzzleId) ?: return null
-        val g = CrosswordGame(layouts.getValue(puzzleId))
+    init {
+        repository.loadCached()
+        refreshFeed(userRequested = false)
+    }
+
+    /** Checks the feed for new puzzles. Only a pull-to-refresh reports failures to the player. */
+    fun refreshFeed(userRequested: Boolean) {
+        viewModelScope.launch {
+            if (userRequested) _userRefreshing.value = true
+            val added = try {
+                repository.refresh()
+            } finally {
+                if (userRequested) _userRefreshing.value = false
+            }
+            when {
+                added == null && userRequested -> _messages.tryEmit("Couldn't check for new puzzles")
+                added != null && added > 0 -> _messages.tryEmit(if (added == 1) "1 new puzzle added" else "$added new puzzles added")
+                added == 0 && userRequested -> _messages.tryEmit("You're up to date")
+            }
+        }
+    }
+
+    private fun puzzle(id: String): Puzzle? = puzzles.value.firstOrNull { it.id == id }
+
+    fun summary(puzzle: Puzzle): PuzzleSummary? {
+        val s = store.load(puzzle.id) ?: return null
+        val g = CrosswordGame(Layout(puzzle))
         if (s.letters.length != g.layout.size) return null
         return PuzzleSummary(g.progress(s), s.solved, s.elapsedSeconds, s.revealed.size, s.letters)
     }
 
-    fun solvedCount(): Int = Puzzles.all.count { store.load(it.id)?.solved == true }
+    /** A feed puzzle added in the last two weeks that the player hasn't started. */
+    fun isNew(puzzle: Puzzle, summary: PuzzleSummary?): Boolean {
+        val added = puzzle.added ?: return false
+        val fresh = !added.isBefore(LocalDate.now().minusDays(14))
+        return fresh && (summary == null || summary.progress == 0f)
+    }
+
+    fun solvedCount(): Int = puzzles.value.count { store.load(it.id)?.solved == true }
 
     /** The next unsolved puzzle after [currentId], wrapping around; null if all are solved. */
     fun nextUnsolvedId(currentId: String): String? {
-        val all = Puzzles.all
+        val all = puzzles.value
         val start = all.indexOfFirst { it.id == currentId }
-        return (1..all.size).map { all[(start + it) % all.size] }
+        return (1..all.size).map { all[(start + it).mod(all.size)] }
             .firstOrNull { it.id != currentId && store.load(it.id)?.solved != true }?.id
     }
 
@@ -61,7 +114,8 @@ class CrosswordViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun open(puzzleId: String) {
-        val g = CrosswordGame(layouts.getValue(puzzleId))
+        val p = puzzle(puzzleId) ?: return
+        val g = CrosswordGame(Layout(p))
         game = g
         val saved = store.load(puzzleId)?.takeIf { it.letters.length == g.layout.size }
         _state.value = saved ?: g.newState()

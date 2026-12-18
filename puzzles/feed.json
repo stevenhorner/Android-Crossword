@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "puzzles": [
+    {
+      "id": "feed-0001",
+      "title": "Table for Two",
+      "difficulty": "easy",
+      "added": "2026-12-18",
+      "rows": [
+        "##TOO",
+        "#MENU",
+        "DEALT",
+        "ARMY#",
+        "YES##"
+      ],
+      "clues": {
+        "TOO": "Also",
+        "MENU": "Restaurant list",
+        "DEALT": "Handed out, as cards",
+        "ARMY": "Military force",
+        "YES": "\"Absolutely!\"",
+        "DAY": "Sunrise to sunset",
+        "MERE": "Only",
+        "TEAMS": "Squads",
+        "ONLY": "Just",
+        "OUT": "Not in"
+      }
+    },
+    {
+      "id": "feed-0002",
+      "title": "Shelter",
+      "difficulty": "medium",
+      "added": "2026-12-18",
+      "rows": [
+        "ASH##",
+        "CHOSE",
+        "TOTAL",
+        "SEEMS",
+        "##LEE"
+      ],
+      "clues": {
+        "ASH": "Volcanic fallout",
+        "CHOSE": "Picked",
+        "TOTAL": "Sum",
+        "SEEMS": "Appears",
+        "LEE": "Side sheltered from the wind",
+        "ACTS": "Performs",
+        "SHOE": "Loafer or clog",
+        "HOTEL": "Place with a lobby",
+        "SAME": "Identical",
+        "ELSE": "\"Anything ___?\""
+      }
+    },
+    {
+      "id": "feed-0003",
+      "title": "Mixed Signals",
+      "difficulty": "hard",
+      "added": "2026-12-18",
+      "rows": [
+        "BAD#TOY",
+        "AGO#OWE",
+        "REGIONS",
+        "###N###",
+        "SIGNALS",
+        "ACE#PIE",
+        "WET#PET"
+      ],
+      "clues": {
+        "BAD": "Naughty",
+        "TOY": "Plaything",
+        "AGO": "Back then",
+        "OWE": "Be in the red",
+        "REGIONS": "Areas",
+        "SIGNALS": "Traffic lights give them",
+        "ACE": "Unreturnable serve",
+        "PIE": "Apple or pumpkin dessert",
+        "WET": "Dripping",
+        "PET": "Cat or dog, at home",
+        "BAR": "Pub",
+        "SAW": "Noticed",
+        "AGE": "Era",
+        "ICE": "Rink surface",
+        "DOG": "Fido, for one",
+        "GET": "Obtain",
+        "INN": "Roadside lodging",
+        "TOO": "Overly",
+        "APP": "Phone download",
+        "OWN": "Possess",
+        "LIE": "Fib",
+        "YES": "Nod's meaning",
+        "SET": "Tennis unit"
+      }
+    },
+    {
+      "id": "feed-0004",
+      "title": "World Wide",
+      "difficulty": "hard",
+      "added": "2026-12-18",
+      "rows": [
+        "WEB#TOY",
+        "ORE#OWE",
+        "NATIONS",
+        "###O###",
+        "PLANTED",
+        "AIR#AGO",
+        "YET#NOT"
+      ],
+      "clues": {
+        "WEB": "Spider's work",
+        "TOY": "Yo-yo, for one",
+        "ORE": "Mine output",
+        "OWE": "Have a debt",
+        "NATIONS": "Countries",
+        "PLANTED": "Sowed",
+        "AIR": "Broadcast",
+        "AGO": "Earlier",
+        "YET": "So far",
+        "NOT": "Negative word",
+        "WON": "Came out on top",
+        "PAY": "Wages",
+        "ERA": "Epoch",
+        "LIE": "Recline",
+        "BET": "Wager",
+        "ART": "Gallery display",
+        "ION": "Charged atom",
+        "TOO": "Also",
+        "TAN": "Beach color",
+        "OWN": "Have",
+        "EGO": "Self-esteem",
+        "YES": "Word of agreement",
+        "DOT": "Period"
+      }
+    }
+  ]
+}

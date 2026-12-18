@@ -29,9 +29,14 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -45,57 +50,74 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.stevenhorner.crossword.data.Puzzles
 import com.stevenhorner.crossword.model.Difficulty
 import com.stevenhorner.crossword.model.Puzzle
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PuzzleListScreen(vm: CrosswordViewModel, onOpen: (String) -> Unit) {
     val revision by vm.revision.collectAsState()
-    val summaries = remember(revision) { Puzzles.all.associate { it.id to vm.summary(it.id) } }
+    val puzzles by vm.puzzles.collectAsState()
+    val refreshing by vm.userRefreshing.collectAsState()
+    val summaries = remember(revision, puzzles) { puzzles.associate { it.id to vm.summary(it) } }
     val solvedCount = summaries.values.count { it?.solved == true }
-    val total = Puzzles.all.size
+    val total = puzzles.size
     // Resume a puzzle in progress first, otherwise start the first unsolved one.
-    val playId = Puzzles.all.firstOrNull { summaries[it.id]?.let { s -> !s.solved && s.progress > 0f } == true }?.id
-        ?: Puzzles.all.firstOrNull { summaries[it.id]?.solved != true }?.id
-    val resuming = playId != null && (summaries[playId]?.progress ?: 0f) > 0f
+    val playPuzzle = puzzles.firstOrNull { summaries[it.id]?.let { s -> !s.solved && s.progress > 0f } == true }
+        ?: puzzles.firstOrNull { summaries[it.id]?.solved != true }
+    val resuming = playPuzzle != null && (summaries[playPuzzle.id]?.progress ?: 0f) > 0f
 
-    Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
-        LazyColumn(
-            contentPadding = PaddingValues(
-                start = 16.dp, end = 16.dp,
-                top = padding.calculateTopPadding() + 12.dp,
-                bottom = padding.calculateBottomPadding() + 24.dp,
-            ),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+    val snackbar = remember { SnackbarHostState() }
+    LaunchedEffect(Unit) {
+        vm.messages.collect { snackbar.showSnackbar(it) }
+    }
+
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
+        PullToRefreshBox(
+            isRefreshing = refreshing,
+            onRefresh = { vm.refreshFeed(userRequested = true) },
+            modifier = Modifier.padding(top = padding.calculateTopPadding()),
         ) {
-            item {
-                Text(
-                    "Crossword",
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
-                )
-            }
-            item {
-                HeroCard(
-                    solved = solvedCount, total = total,
-                    playLabel = when {
-                        playId == null -> null
-                        resuming -> "Continue: ${Puzzles.byId(playId)?.title}"
-                        else -> "Play: ${Puzzles.byId(playId)?.title}"
-                    },
-                    onPlay = { playId?.let(onOpen) },
-                )
-            }
-            for (difficulty in Difficulty.entries) {
-                val group = Puzzles.all.filter { it.difficulty == difficulty }
-                if (group.isEmpty()) continue
-                item(key = "header-${difficulty.name}") {
-                    SectionHeader(difficulty, group.count { summaries[it.id]?.solved == true }, group.size)
+            LazyColumn(
+                contentPadding = PaddingValues(
+                    start = 16.dp, end = 16.dp,
+                    top = 12.dp,
+                    bottom = padding.calculateBottomPadding() + 24.dp,
+                ),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                item {
+                    Text(
+                        "Crossword",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
+                    )
                 }
-                items(group, key = { it.id }) { puzzle ->
-                    PuzzleCard(puzzle, summaries[puzzle.id], onClick = { onOpen(puzzle.id) })
+                item {
+                    HeroCard(
+                        solved = solvedCount, total = total,
+                        playLabel = when {
+                            playPuzzle == null -> null
+                            resuming -> "Continue: ${playPuzzle.title}"
+                            else -> "Play: ${playPuzzle.title}"
+                        },
+                        onPlay = { playPuzzle?.let { onOpen(it.id) } },
+                    )
+                }
+                for (difficulty in Difficulty.entries) {
+                    val group = puzzles.filter { it.difficulty == difficulty }
+                    if (group.isEmpty()) continue
+                    item(key = "header-${difficulty.name}") {
+                        SectionHeader(difficulty, group.count { summaries[it.id]?.solved == true }, group.size)
+                    }
+                    items(group, key = { it.id }) { puzzle ->
+                        val summary = summaries[puzzle.id]
+                        PuzzleCard(puzzle, summary, isNew = vm.isNew(puzzle, summary), onClick = { onOpen(puzzle.id) })
+                    }
                 }
             }
         }
@@ -210,7 +232,7 @@ private fun difficultyColor(d: Difficulty): Color = when (d) {
 }
 
 @Composable
-private fun PuzzleCard(puzzle: Puzzle, summary: PuzzleSummary?, onClick: () -> Unit) {
+private fun PuzzleCard(puzzle: Puzzle, summary: PuzzleSummary?, isNew: Boolean, onClick: () -> Unit) {
     val extra = CrosswordTheme.colors
     val solved = summary?.solved == true
     Card(
@@ -224,7 +246,13 @@ private fun PuzzleCard(puzzle: Puzzle, summary: PuzzleSummary?, onClick: () -> U
             GridThumbnail(puzzle, summary)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Text(puzzle.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(puzzle.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    if (isNew) {
+                        Spacer(Modifier.width(8.dp))
+                        NewBadge()
+                    }
+                }
                 Spacer(Modifier.height(2.dp))
                 Text(
                     when {
@@ -289,5 +317,21 @@ private fun GridThumbnail(puzzle: Puzzle, summary: PuzzleSummary?) {
                 cornerRadius = CornerRadius(1.5.dp.toPx()),
             )
         }
+    }
+}
+
+@Composable
+private fun NewBadge() {
+    Box(
+        Modifier
+            .background(MaterialTheme.colorScheme.tertiary, RoundedCornerShape(50))
+            .padding(horizontal = 8.dp, vertical = 2.dp),
+    ) {
+        Text(
+            "NEW",
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onTertiary,
+        )
     }
 }

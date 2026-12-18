@@ -88,7 +88,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import com.stevenhorner.crossword.data.Puzzles
 import com.stevenhorner.crossword.game.CrosswordGame
 import com.stevenhorner.crossword.game.GameState
 import com.stevenhorner.crossword.game.Scope
@@ -102,6 +101,7 @@ import kotlin.math.sin
 @Composable
 fun PuzzleScreen(vm: CrosswordViewModel, onBack: () -> Unit) {
     val state by vm.state.collectAsState()
+    val puzzles by vm.puzzles.collectAsState()
     val s = state ?: return
     val game = vm.game ?: return
     val entry = game.currentEntry(s)
@@ -230,7 +230,7 @@ fun PuzzleScreen(vm: CrosswordViewModel, onBack: () -> Unit) {
                 seconds = s.elapsedSeconds,
                 revealed = s.revealed.size,
                 solvedCount = vm.solvedCount(),
-                total = Puzzles.all.size,
+                total = puzzles.size,
                 hasNext = hasNext,
                 onNext = { showSolved = false; vm.openNext() },
                 onAllPuzzles = { showSolved = false; onBack() },
