@@ -12,8 +12,8 @@ android {
         applicationId = "com.stevenhorner.crossword"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
 
         // Extra puzzles are downloaded from this file on the main branch (see puzzles/README.md).
         buildConfigField(

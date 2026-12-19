@@ -73,7 +73,7 @@
         "REGIONS": "Areas",
         "SIGNALS": "Traffic lights give them",
         "ACE": "Unreturnable serve",
-        "PIE": "Apple or pumpkin dessert",
+        "PIE": "Apple or cherry pudding",
         "WET": "Dripping",
         "PET": "Cat or dog, at home",
         "BAR": "Pub",
@@ -124,11 +124,1721 @@
         "ART": "Gallery display",
         "ION": "Charged atom",
         "TOO": "Also",
-        "TAN": "Beach color",
+        "TAN": "Beach colour",
         "OWN": "Have",
         "EGO": "Self-esteem",
         "YES": "Word of agreement",
+        "DOT": "Full stop"
+      }
+    },
+    {
+      "id": "feed-0005",
+      "title": "Knight and Day",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##AID",
+        "#FIRE",
+        "BARON",
+        "AMEN#",
+        "RED##"
+      ],
+      "clues": {
+        "AID": "Help",
+        "FIRE": "Flames in the hearth",
+        "BARON": "Nobleman with a title",
+        "AMEN": "Word at the end of a prayer",
+        "RED": "Colour of a ripe strawberry",
+        "BAR": "Chocolate ___",
+        "FAME": "Being very well known",
+        "AIRED": "Shown on TV",
+        "IRON": "Smooth out creases",
+        "DEN": "Lion's home"
+      }
+    },
+    {
+      "id": "feed-0006",
+      "title": "Orchard",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "#PAY#",
+        "RAPID",
+        "UPPER",
+        "BELLY",
+        "#RED#"
+      ],
+      "clues": {
+        "PAY": "Wages",
+        "RAPID": "Very quick",
+        "UPPER": "Higher, like a bunk",
+        "BELLY": "Tummy",
+        "RED": "Colour of a stop sign",
+        "RUB": "Massage gently",
+        "PAPER": "Daily read from the newsagent",
+        "APPLE": "Fruit that keeps the doctor away",
+        "YIELD": "Give way",
+        "DRY": "Not wet"
+      }
+    },
+    {
+      "id": "feed-0007",
+      "title": "By the Sea",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "#THAT",
+        "SHORE",
+        "TERMS",
+        "ASSET",
+        "REED#"
+      ],
+      "clues": {
+        "THAT": "Not this",
+        "SHORE": "Where the sea meets the land",
+        "TERMS": "Conditions of a deal",
+        "ASSET": "Something valuable you own",
+        "REED": "Tall marsh plant",
+        "STAR": "Twinkler in the night sky",
+        "THESE": "Not those",
+        "HORSE": "Animal ridden by a jockey",
+        "ARMED": "Carrying weapons",
+        "TEST": "School exam"
+      }
+    },
+    {
+      "id": "feed-0008",
+      "title": "Green Valley",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##OWE",
+        "#GLEN",
+        "WEIRD",
+        "HAVE#",
+        "ORE##"
+      ],
+      "clues": {
+        "OWE": "Be in debt",
+        "GLEN": "Narrow Scottish valley",
+        "WEIRD": "Very strange",
+        "HAVE": "Own",
+        "ORE": "Rock dug from a mine",
+        "WHO": "\"___ is it?\" (question at the door)",
+        "GEAR": "Equipment",
+        "OLIVE": "Small fruit pressed for oil",
+        "WERE": "\"If I ___ you...\"",
+        "END": "Finish"
+      }
+    },
+    {
+      "id": "feed-0009",
+      "title": "Splash",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##WHY",
+        "#SHOE",
+        "POOLS",
+        "ROSE#",
+        "ONE##"
+      ],
+      "clues": {
+        "WHY": "For what reason?",
+        "SHOE": "Trainer or sandal",
+        "POOLS": "Places to swim",
+        "ROSE": "Red flower with thorns",
+        "ONE": "Single",
+        "PRO": "Expert, informally",
+        "SOON": "Before long",
+        "WHOSE": "\"___ turn is it?\"",
+        "HOLE": "Opening in a sock",
+        "YES": "Not no"
+      }
+    },
+    {
+      "id": "feed-0010",
+      "title": "Out and About",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "#LIST",
+        "FENCE",
+        "LANES",
+        "EVENT",
+        "WERE#"
+      ],
+      "clues": {
+        "LIST": "Shopping ___",
+        "FENCE": "Boundary around a garden",
+        "LANES": "Parts of a motorway",
+        "EVENT": "Special occasion",
+        "WERE": "Past form of \"are\"",
+        "FLEW": "Went by plane",
+        "LEAVE": "Go away",
+        "INNER": "On the inside",
+        "SCENE": "Part of a play",
+        "TEST": "Try out"
+      }
+    },
+    {
+      "id": "feed-0011",
+      "title": "Off We Go",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##SHY",
+        "#SHOE",
+        "START",
+        "EARN#",
+        "ATE##"
+      ],
+      "clues": {
+        "SHY": "Bashful",
+        "SHOE": "Boot or slipper",
+        "START": "Begin",
+        "EARN": "Get paid",
+        "ATE": "Had dinner",
+        "SEA": "Ocean",
+        "STAT": "Figure in a sports report, for short",
+        "SHARE": "Split with others",
+        "HORN": "Car's hooter",
+        "YET": "So far"
+      }
+    },
+    {
+      "id": "feed-0012",
+      "title": "Study Break",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##ROD",
+        "#SODA",
+        "STUDY",
+        "EATS#",
+        "EYE##"
+      ],
+      "clues": {
+        "ROD": "Fishing pole",
+        "SODA": "Fizzy water",
+        "STUDY": "Room with a desk and books",
+        "EATS": "Has a meal",
+        "EYE": "You see with it",
+        "SEE": "Notice",
+        "STAY": "Don't leave",
+        "ROUTE": "Way to go",
+        "ODDS": "Chances",
+        "DAY": "Twenty-four hours"
+      }
+    },
+    {
+      "id": "feed-0013",
+      "title": "Bullseye",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##ARC",
+        "#TRIO",
+        "ARROW",
+        "SEAT#",
+        "KEY##"
+      ],
+      "clues": {
+        "ARC": "Curved line",
+        "TRIO": "Group of three",
+        "ARROW": "Archer's shot",
+        "SEAT": "Chair",
+        "KEY": "It opens a lock",
+        "ASK": "Put a question",
+        "TREE": "Oak or ash",
+        "ARRAY": "Wide selection",
+        "RIOT": "Wild disorder",
+        "COW": "Farm animal that moos"
+      }
+    },
+    {
+      "id": "feed-0014",
+      "title": "Band Practice",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "#DRUM",
+        "LEASE",
+        "OLDER",
+        "STARE",
+        "EARS#"
+      ],
+      "clues": {
+        "DRUM": "Instrument you beat",
+        "LEASE": "Rental agreement",
+        "OLDER": "Not as young",
+        "STARE": "Look hard",
+        "EARS": "You hear with them",
+        "LOSE": "Not win",
+        "DELTA": "Where a river fans out",
+        "RADAR": "Ships use it to spot things",
+        "USERS": "People using a computer",
+        "MERE": "Only, as in \"a ___ child\""
+      }
+    },
+    {
+      "id": "feed-0015",
+      "title": "Story Time",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##PAL",
+        "#TALE",
+        "BURST",
+        "ONTO#",
+        "YES##"
+      ],
+      "clues": {
+        "PAL": "Friend",
+        "TALE": "Story",
+        "BURST": "Pop, like a balloon",
+        "ONTO": "On top of",
+        "YES": "Opposite of no",
+        "BOY": "Young lad",
+        "TUNE": "Melody",
+        "PARTS": "Pieces",
+        "ALSO": "Too",
+        "LET": "Allow"
+      }
+    },
+    {
+      "id": "feed-0016",
+      "title": "Magic Show",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##TOY",
+        "#TRUE",
+        "SHIRT",
+        "PICS#",
+        "ASK##"
+      ],
+      "clues": {
+        "TOY": "Plaything",
+        "TRUE": "Not false",
+        "SHIRT": "Top with buttons",
+        "PICS": "Photos, for short",
+        "ASK": "Inquire",
+        "SPA": "Place for a massage",
+        "THIS": "Not that",
+        "TRICK": "Magician's act",
+        "OURS": "Belonging to us",
+        "YET": "Still"
+      }
+    },
+    {
+      "id": "feed-0017",
+      "title": "Time Out",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##TIP",
+        "#SIDE",
+        "WOMEN",
+        "AREA#",
+        "YES##"
+      ],
+      "clues": {
+        "TIP": "Extra money for a waiter",
+        "SIDE": "Left or right",
+        "WOMEN": "Ladies",
+        "AREA": "Region",
+        "YES": "\"Of course!\"",
+        "WAY": "Path",
+        "SORE": "Aching",
+        "TIMES": "Occasions",
+        "IDEA": "Bright thought",
+        "PEN": "Writing tool"
+      }
+    },
+    {
+      "id": "feed-0018",
+      "title": "Snack Time",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##NUT",
+        "#POSE",
+        "EATEN",
+        "AGES#",
+        "RED##"
+      ],
+      "clues": {
+        "NUT": "Almond or cashew",
+        "POSE": "Stand still for a photo",
+        "EATEN": "Finished off, like a meal",
+        "AGES": "A very long time",
+        "RED": "Colour of a cherry",
+        "EAR": "You listen with it",
+        "PAGE": "One side of a sheet in a book",
+        "NOTED": "Written down",
+        "USES": "Puts to work",
+        "TEN": "Number of fingers"
+      }
+    },
+    {
+      "id": "feed-0019",
+      "title": "Pasta Night",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##PAD",
+        "#RAGE",
+        "RISEN",
+        "ACTS#",
+        "TEA##"
+      ],
+      "clues": {
+        "PAD": "Notebook",
+        "RAGE": "Great anger",
+        "RISEN": "Gone up, like bread dough",
+        "ACTS": "Parts of a play",
+        "TEA": "Drink made with leaves",
+        "RAT": "Rodent bigger than a mouse",
+        "RICE": "Grain in a risotto",
+        "PASTA": "Spaghetti or penne",
+        "AGES": "Gets older",
+        "DEN": "Cosy room"
+      }
+    },
+    {
+      "id": "feed-0020",
+      "title": "Family Tree",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##DRY",
+        "#TREE",
+        "CROSS",
+        "AUNT#",
+        "BEE##"
+      ],
+      "clues": {
+        "DRY": "Like a desert",
+        "TREE": "Plant with a trunk",
+        "CROSS": "Angry",
+        "AUNT": "Mum's sister",
+        "BEE": "Honey maker",
+        "CAB": "Black ___ (London taxi)",
+        "TRUE": "Real",
+        "DRONE": "Low hum",
+        "REST": "Take a break",
+        "YES": "Nod's meaning"
+      }
+    },
+    {
+      "id": "feed-0021",
+      "title": "Tin Man",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##TIN",
+        "#CURE",
+        "ROBOT",
+        "AMEN#",
+        "YES##"
+      ],
+      "clues": {
+        "TIN": "Metal can",
+        "CURE": "Remedy",
+        "ROBOT": "Machine that works like a person",
+        "AMEN": "\"So be it\"",
+        "YES": "\"I do\" word",
+        "RAY": "Beam of sunshine",
+        "COME": "Arrive",
+        "TUBES": "Toothpaste containers",
+        "IRON": "Golf club",
+        "NET": "Tennis court divider"
+      }
+    },
+    {
+      "id": "feed-0022",
+      "title": "Flying High",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##BEG",
+        "#SAGA",
+        "WINGS",
+        "ADDS#",
+        "YES##"
+      ],
+      "clues": {
+        "BEG": "Plead",
+        "SAGA": "Long story",
+        "WINGS": "A bird has two",
+        "ADDS": "Totals up",
+        "YES": "Agreement",
+        "WAY": "Direction",
+        "SIDE": "Edge",
+        "BANDS": "Musical groups",
+        "EGGS": "Breakfast in a carton",
+        "GAS": "Cooker fuel"
+      }
+    },
+    {
+      "id": "feed-0023",
+      "title": "Good Book",
+      "difficulty": "easy",
+      "added": "2026-12-19",
+      "rows": [
+        "##BUG",
+        "#FINE",
+        "ORBIT",
+        "FELT#",
+        "FEE##"
+      ],
+      "clues": {
+        "BUG": "Insect",
+        "FINE": "Sunny and dry",
+        "ORBIT": "Path around the sun",
+        "FELT": "Soft fabric",
+        "FEE": "Charge",
+        "OFF": "Not on",
+        "FREE": "Costing nothing",
+        "BIBLE": "Holy book",
+        "UNIT": "Single thing",
+        "GET": "Receive"
+      }
+    },
+    {
+      "id": "feed-0024",
+      "title": "Salon Day",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "##SAD",
+        "#MAMA",
+        "FILED",
+        "ICON#",
+        "TEN##"
+      ],
+      "clues": {
+        "SAD": "Down in the dumps",
+        "MAMA": "Mother, to a toddler",
+        "FILED": "Put away in a cabinet",
+        "ICON": "Small picture on a screen",
+        "TEN": "Perfect score",
+        "FIT": "In good shape",
+        "MICE": "Small rodents",
+        "SALON": "Place for a haircut",
+        "AMEN": "Final word in church",
+        "DAD": "Father"
+      }
+    },
+    {
+      "id": "feed-0025",
+      "title": "Party Time",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "##LEG",
+        "#BEAU",
+        "FEAST",
+        "LEST#",
+        "USE##"
+      ],
+      "clues": {
+        "LEG": "Part of a journey",
+        "BEAU": "Boyfriend",
+        "FEAST": "Big meal",
+        "LEST": "In case",
+        "USE": "Purpose",
+        "FLU": "Winter illness",
+        "BEES": "Honey makers",
+        "LEASE": "Rent out",
+        "EAST": "Where the sun rises",
+        "GUT": "Instinct"
+      }
+    },
+    {
+      "id": "feed-0026",
+      "title": "Long Trek",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "#TREK",
+        "CRANE",
+        "HANDY",
+        "EDGES",
+        "WEED#"
+      ],
+      "clues": {
+        "TREK": "Long hike",
+        "CRANE": "Tall bird, or tall machine",
+        "HANDY": "Useful",
+        "EDGES": "Borders",
+        "WEED": "Unwanted garden plant",
+        "CHEW": "Use your teeth",
+        "TRADE": "Swap",
+        "RANGE": "Cooker, or a line of mountains",
+        "ENDED": "Finished",
+        "KEYS": "Piano parts"
+      }
+    },
+    {
+      "id": "feed-0027",
+      "title": "Fizzy Drinks",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "##CAR",
+        "#SODA",
+        "DADDY",
+        "AGES#",
+        "MAD##"
+      ],
+      "clues": {
+        "CAR": "Saloon or hatchback",
+        "SODA": "Fizzy drink",
+        "DADDY": "Father",
+        "AGES": "Eras",
+        "MAD": "Angry",
+        "DAM": "River barrier",
+        "SAGA": "Long family story",
+        "CODED": "In secret writing",
+        "ADDS": "Puts in more",
+        "RAY": "Glimmer, as of hope"
+      }
+    },
+    {
+      "id": "feed-0028",
+      "title": "Open Water",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "#SEAT",
+        "SLATE",
+        "TITLE",
+        "OCEAN",
+        "PENS#"
+      ],
+      "clues": {
+        "SEAT": "Place in a theatre",
+        "SLATE": "Grey roofing stone",
+        "TITLE": "Name of a book",
+        "OCEAN": "Pacific, for one",
+        "PENS": "Ballpoints",
+        "STOP": "Halt",
+        "SLICE": "Piece of pie",
+        "EATEN": "Consumed",
+        "ATLAS": "Book of maps",
+        "TEEN": "Youngster aged 13 to 19"
+      }
+    },
+    {
+      "id": "feed-0029",
+      "title": "River Run",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "#CANS",
+        "CANOE",
+        "UNITE",
+        "FAMED",
+        "FLED#"
+      ],
+      "clues": {
+        "CANS": "Tins",
+        "CANOE": "Paddled boat",
+        "UNITE": "Join together",
+        "FAMED": "Celebrated",
+        "FLED": "Ran away",
+        "CUFF": "End of a sleeve",
+        "CANAL": "Panama or Suez",
+        "ANIME": "Japanese animation style",
+        "NOTED": "Well known",
+        "SEED": "Something sown"
+      }
+    },
+    {
+      "id": "feed-0030",
+      "title": "All Aboard",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "#SHIP",
+        "THOSE",
+        "AISLE",
+        "INTER",
+        "LESS#"
+      ],
+      "clues": {
+        "SHIP": "Ocean liner",
+        "THOSE": "Not these",
+        "AISLE": "Walkway between seats",
+        "INTER": "Bury",
+        "LESS": "Not as much",
+        "TAIL": "Dog's wagger",
+        "SHINE": "Polish",
+        "HOSTS": "Party givers",
+        "ISLES": "Small islands",
+        "PEER": "Look closely"
+      }
+    },
+    {
+      "id": "feed-0031",
+      "title": "Out of This World",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "#ANTS",
+        "FLARE",
+        "ALIEN",
+        "MOVED",
+        "EYES#"
+      ],
+      "clues": {
+        "ANTS": "Picnic pests",
+        "FLARE": "Emergency signal light",
+        "ALIEN": "Visitor from outer space",
+        "MOVED": "Touched emotionally",
+        "EYES": "Windows to the soul",
+        "FAME": "Celebrity",
+        "ALLOY": "Brass or bronze",
+        "NAIVE": "Too trusting",
+        "TREES": "A forest is full of them",
+        "SEND": "Mail"
+      }
+    },
+    {
+      "id": "feed-0032",
+      "title": "City Life",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "#PUTS",
+        "METRO",
+        "ENTER",
+        "SCENT",
+        "HERD#"
+      ],
+      "clues": {
+        "PUTS": "Places",
+        "METRO": "Underground railway",
+        "ENTER": "Come in",
+        "SCENT": "Perfume",
+        "HERD": "Group of cattle",
+        "MESH": "Net material",
+        "PENCE": "Pennies",
+        "UTTER": "Say",
+        "TREND": "Fashion",
+        "SORT": "Kind"
+      }
+    },
+    {
+      "id": "feed-0033",
+      "title": "Singing the Blues",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "#TABS",
+        "BELLE",
+        "INPUT",
+        "ASHES",
+        "SEAS#"
+      ],
+      "clues": {
+        "TABS": "Index ___ in a folder",
+        "BELLE": "Star of the ball",
+        "INPUT": "Contribution",
+        "ASHES": "Fireplace remains",
+        "SEAS": "Oceans",
+        "BIAS": "Prejudice",
+        "TENSE": "Nervous",
+        "ALPHA": "First Greek letter",
+        "BLUES": "Sad music",
+        "SETS": "Tennis match parts"
+      }
+    },
+    {
+      "id": "feed-0034",
+      "title": "Full Steam",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "#POST",
+        "MATTE",
+        "USHER",
+        "STEAM",
+        "EARL#"
+      ],
+      "clues": {
+        "POST": "Mail",
+        "MATTE": "Not glossy",
+        "USHER": "Theatre attendant who shows you to your seat",
+        "STEAM": "Kettle's cloud",
+        "EARL": "Nobleman ranking above a viscount",
+        "MUSE": "Source of inspiration",
+        "PASTA": "Macaroni, for one",
+        "OTHER": "Different",
+        "STEAL": "Take without asking",
+        "TERM": "School period between holidays"
+      }
+    },
+    {
+      "id": "feed-0035",
+      "title": "Lab Work",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "##AIM",
+        "#WIDE",
+        "LADEN",
+        "AREA#",
+        "BED##"
+      ],
+      "clues": {
+        "AIM": "Goal",
+        "WIDE": "Broad",
+        "LADEN": "Heavily loaded",
+        "AREA": "Zone",
+        "BED": "Flower ___",
+        "LAB": "Science room",
+        "WARE": "Pottery",
+        "AIDED": "Helped",
+        "IDEA": "Plan",
+        "MEN": "Chaps"
+      }
+    },
+    {
+      "id": "feed-0036",
+      "title": "Camping Trip",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "#SIT#",
+        "SPRAY",
+        "AROSE",
+        "TENTS",
+        "#EYE#"
+      ],
+      "clues": {
+        "SIT": "Take a seat",
+        "SPRAY": "Fine mist",
+        "AROSE": "Got up",
+        "TENTS": "Camping shelters",
+        "EYE": "Needle's opening",
+        "SAT": "Was seated",
+        "SPREE": "Shopping binge",
+        "IRONY": "Wry twist of fate",
+        "TASTE": "Sample",
+        "YES": "Affirmative"
+      }
+    },
+    {
+      "id": "feed-0037",
+      "title": "Weary Traveler",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "#FAT#",
+        "FILES",
+        "EXTRA",
+        "WEARY",
+        "#DRY#"
+      ],
+      "clues": {
+        "FAT": "Plump",
+        "FILES": "Folders' contents",
+        "EXTRA": "Spare",
+        "WEARY": "Very tired",
+        "DRY": "Not sweet, as wine",
+        "FEW": "Not many",
+        "FIXED": "Repaired",
+        "ALTAR": "Church table",
+        "TERRY": "Towel fabric",
+        "SAY": "Speak"
+      }
+    },
+    {
+      "id": "feed-0038",
+      "title": "Coral Reef",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "#PEN#",
+        "CORAL",
+        "AWAKE",
+        "RESET",
+        "#RED#"
+      ],
+      "clues": {
+        "PEN": "Pig's enclosure",
+        "CORAL": "Reef material",
+        "AWAKE": "Not sleeping",
+        "RESET": "Start over",
+        "RED": "Ruby colour",
+        "CAR": "Motor",
+        "POWER": "Strength",
+        "ERASE": "Rub out",
+        "NAKED": "Bare",
+        "LET": "Rent out"
+      }
+    },
+    {
+      "id": "feed-0039",
+      "title": "Slow Down",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "#SLOW",
+        "SCOPE",
+        "EAGER",
+        "ALONE",
+        "LESS#"
+      ],
+      "clues": {
+        "SLOW": "Not fast",
+        "SCOPE": "Range",
+        "EAGER": "Keen",
+        "ALONE": "By yourself",
+        "LESS": "Fewer",
+        "SEAL": "Animal that claps its flippers",
+        "SCALE": "Bathroom weigher",
+        "LOGOS": "Brand symbols",
+        "OPENS": "Unlocks",
+        "WERE": "Used to be"
+      }
+    },
+    {
+      "id": "feed-0040",
+      "title": "Hot Chocolate",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "#TAPE",
+        "COCOA",
+        "ADULT",
+        "GATES",
+        "EYES#"
+      ],
+      "clues": {
+        "TAPE": "Sticky roll",
+        "COCOA": "Hot chocolate",
+        "ADULT": "Grown-up",
+        "GATES": "Garden entrances",
+        "EYES": "Looks at",
+        "CAGE": "Parrot's home",
+        "TODAY": "This day",
+        "ACUTE": "Sharp",
+        "POLES": "North and South",
+        "EATS": "Food, informally"
+      }
+    },
+    {
+      "id": "feed-0041",
+      "title": "Daisy Chain",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "##BED",
+        "#TEAR",
+        "DAISY",
+        "ACNE#",
+        "DOG##"
+      ],
+      "clues": {
+        "BED": "Place to sleep",
+        "TEAR": "Rip",
+        "DAISY": "White and yellow flower",
+        "ACNE": "Teenage skin problem",
+        "DOG": "Man's best friend",
+        "DAD": "Father",
+        "TACO": "Crunchy Mexican filled shell",
+        "BEING": "Creature",
+        "EASE": "Comfort",
+        "DRY": "Thirsty"
+      }
+    },
+    {
+      "id": "feed-0042",
+      "title": "Doll House",
+      "difficulty": "medium",
+      "added": "2026-12-19",
+      "rows": [
+        "##DOT",
+        "#MONO",
+        "RALLY",
+        "ALLY#",
+        "YES##"
+      ],
+      "clues": {
+        "DOT": "Tiny spot",
+        "MONO": "Single, as sound",
+        "RALLY": "Mass gathering",
+        "ALLY": "Friend in a war",
+        "YES": "Opposite of no",
+        "RAY": "Sunbeam",
+        "MALE": "Masculine",
+        "DOLLS": "Toy figures",
+        "ONLY": "Just",
+        "TOY": "Kite or yo-yo"
+      }
+    },
+    {
+      "id": "feed-0043",
+      "title": "Paint Box",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "SPA#HOP",
+        "EAR#ERA",
+        "ALTERED",
+        "###V###",
+        "PALETTE",
+        "AGE#WAY",
+        "NOT#ONE"
+      ],
+      "clues": {
+        "SPA": "Health resort",
+        "HOP": "Jump on one leg",
+        "EAR": "Listening organ",
+        "ERA": "Period of history",
+        "ALTERED": "Changed",
+        "PALETTE": "Artist's board of colours",
+        "AGE": "Years lived",
+        "WAY": "Method",
+        "NOT": "Opposite of yes",
+        "ONE": "Number after zero",
+        "SEA": "Big body of water",
+        "PAN": "Frying ___",
+        "PAL": "Buddy",
+        "AGO": "In the past",
+        "ART": "Painting, for one",
+        "LET": "Permit",
+        "EVE": "Night before a holiday",
+        "HER": "That woman",
+        "TWO": "A pair",
+        "ORE": "Mined rock",
+        "TAN": "Sunbathing result",
+        "PAD": "Cushion",
+        "EYE": "Organ of sight"
+      }
+    },
+    {
+      "id": "feed-0044",
+      "title": "Starry Night",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "JAW#SIR",
+        "AGE#ACE",
+        "ROTATED",
+        "###I###",
+        "STARRED",
+        "PAD#ORE",
+        "AND#BAN"
+      ],
+      "clues": {
+        "JAW": "Lower part of the face",
+        "SIR": "Title for a knight",
+        "AGE": "Grow old",
+        "ACE": "Top card",
+        "ROTATED": "Turned around",
+        "STARRED": "Played the lead role",
+        "PAD": "Notebook",
+        "ORE": "Raw metal",
+        "AND": "Plus",
+        "BAN": "Forbid",
+        "JAR": "Jam container",
+        "SPA": "Hot tub",
+        "AGO": "Back in time",
+        "TAN": "Light brown",
+        "WET": "Soaked",
+        "ADD": "Total up",
+        "AIR": "What we breathe",
+        "SAT": "Took a seat",
+        "ROB": "Hold up a bank",
+        "ICE": "Frozen water",
+        "ERA": "Age",
+        "RED": "Rosy",
+        "DEN": "Fox's hole"
+      }
+    },
+    {
+      "id": "feed-0045",
+      "title": "Late Night",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "BED#BAY",
+        "AGE#USE",
+        "TONIGHT",
+        "###O###",
+        "PRINTER",
+        "RAN#ORE",
+        "OWN#PAD"
+      ],
+      "clues": {
+        "BED": "Where you sleep",
+        "BAY": "Inlet of the sea",
+        "AGE": "Birthday number",
+        "USE": "Employ",
+        "TONIGHT": "This evening",
+        "PRINTER": "Office machine for paper",
+        "RAN": "Jogged",
+        "ORE": "Mine find",
+        "OWN": "Possess",
+        "PAD": "Writing tablet",
+        "BAT": "Cricket ___",
+        "PRO": "In favour of",
+        "EGO": "Sense of self",
+        "RAW": "Uncooked",
+        "DEN": "Lair",
+        "INN": "Small hotel",
+        "ION": "Charged particle",
+        "BUG": "Glitch",
+        "TOP": "Summit",
+        "ASH": "Tree, or what's left after a fire",
+        "ERA": "Long time",
+        "YET": "However",
+        "RED": "Colour of embarrassment"
+      }
+    },
+    {
+      "id": "feed-0046",
+      "title": "Step by Step",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "GOT#FEE",
+        "ERA#LAY",
+        "TEXTURE",
+        "###I###",
+        "STEPPED",
+        "PIN#AGO",
+        "AND#LOG"
+      ],
+      "clues": {
+        "GOT": "Received",
+        "FEE": "Price",
+        "ERA": "Time period",
+        "LAY": "Put down",
+        "TEXTURE": "How something feels",
+        "STEPPED": "Walked",
+        "PIN": "Skittle",
+        "AGO": "Previously",
+        "AND": "Also",
+        "LOG": "Piece of firewood",
+        "GET": "Fetch",
+        "SPA": "Wellness retreat",
+        "ORE": "Gold source",
+        "TIN": "Metal can",
+        "TAX": "Government levy",
+        "END": "Conclusion",
+        "TIP": "Pointy end",
+        "FLU": "Bad cold",
+        "PAL": "Chum",
+        "EAR": "Listening organ",
+        "EGO": "Pride",
+        "EYE": "Look at",
+        "DOG": "Puppy, grown up"
+      }
+    },
+    {
+      "id": "feed-0047",
+      "title": "Good Causes",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "SET#MOB",
+        "AGE#ERA",
+        "DONATED",
+        "###I###",
+        "PLEDGES",
+        "RAY#OAK",
+        "OWE#TRY"
+      ],
+      "clues": {
+        "SET": "Group of dishes",
+        "MOB": "Unruly crowd",
+        "AGE": "Grow older",
+        "ERA": "Historical stretch",
+        "DONATED": "Gave to charity",
+        "PLEDGES": "Promises",
+        "RAY": "Beam of light",
+        "OAK": "Tree from an acorn",
+        "OWE": "Be in the red",
+        "TRY": "Attempt",
+        "SAD": "Unhappy",
+        "PRO": "Expert",
+        "EGO": "Self-esteem",
+        "LAW": "Rule",
+        "TEN": "Perfect score",
+        "EYE": "Watch closely",
+        "AID": "Assistance",
+        "MET": "Came across",
+        "GOT": "Understood",
+        "ORE": "Rock with metal in it",
+        "EAR": "Wheat part",
+        "BAD": "Not good",
+        "SKY": "Where clouds float"
+      }
+    },
+    {
+      "id": "feed-0048",
+      "title": "Office Supplies",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "ROB#PAY",
+        "ERA#ICE",
+        "DEGREES",
+        "###I###",
+        "STAPLES",
+        "ION#AGE",
+        "ROD#POT"
+      ],
+      "clues": {
+        "ROB": "Steal from",
+        "PAY": "Settle a bill",
+        "ERA": "Epoch",
+        "ICE": "Rink surface",
+        "DEGREES": "Units of temperature",
+        "STAPLES": "Paper fasteners",
+        "ION": "Atom with a charge",
+        "AGE": "Mature",
+        "ROD": "Curtain pole",
+        "POT": "Cooking vessel",
+        "RED": "Scarlet",
+        "SIR": "Polite address",
+        "ORE": "Metal source",
+        "TOO": "Also",
+        "BAG": "Sack",
+        "AND": "Plus",
+        "RIP": "Tear",
+        "PIE": "Apple dessert",
+        "LAP": "Once around the track",
+        "ACE": "Expert",
+        "EGO": "Self-image",
+        "YES": "\"Sure!\"",
+        "SET": "Ready, ___, go"
+      }
+    },
+    {
+      "id": "feed-0049",
+      "title": "Jewelry Box",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "TAP#SPA",
+        "ICE#EAR",
+        "PENDANT",
+        "###O###",
+        "RANGERS",
+        "AGO#RAP",
+        "WET#ANY"
+      ],
+      "clues": {
+        "TAP": "Kitchen sink fitting",
+        "SPA": "Resort with mineral springs",
+        "ICE": "Drink cooler",
+        "EAR": "Lobe's place",
+        "PENDANT": "Necklace charm",
+        "RANGERS": "Park wardens",
+        "AGO": "Gone by",
+        "RAP": "Knock",
+        "WET": "Rainy",
+        "ANY": "Some",
+        "TIP": "Hint",
+        "RAW": "Sore",
+        "ACE": "Winning serve",
+        "AGE": "Generation",
+        "PEN": "Author's tool",
+        "NOT": "In no way",
+        "DOG": "Beagle or poodle",
+        "SEA": "Mediterranean, for one",
+        "ERA": "Phase",
+        "PAN": "Criticize harshly",
+        "RAN": "Managed",
+        "ART": "Craft",
+        "SPY": "Secret agent"
+      }
+    },
+    {
+      "id": "feed-0050",
+      "title": "Stalled",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "ROB#WAY",
+        "ERA#ICE",
+        "DENOTES",
+        "###I###",
+        "STALLED",
+        "EAT#AGO",
+        "AGE#POT"
+      ],
+      "clues": {
+        "ROB": "Burgle",
+        "WAY": "Road",
+        "ERA": "Age of history",
+        "ICE": "Cool down",
+        "DENOTES": "Stands for",
+        "STALLED": "Came to a stop",
+        "EAT": "Dine",
+        "AGO": "Earlier",
+        "AGE": "Time of life",
+        "POT": "Flower holder",
+        "RED": "Pillar-box colour",
+        "SEA": "Briny deep",
+        "ORE": "Mine output",
+        "TAG": "Playground chasing game",
+        "BAN": "Prohibit",
+        "ATE": "Dined",
+        "OIL": "Lubricate",
+        "WIT": "Cleverness",
+        "LAP": "Knee-top area when seated",
+        "ACE": "One-pip card",
+        "EGO": "Vanity",
+        "YES": "Nod of approval",
         "DOT": "Period"
+      }
+    },
+    {
+      "id": "feed-0051",
+      "title": "Spread the Word",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "PEN#ATE",
+        "AGE#ION",
+        "LOWERED",
+        "###Y###",
+        "SPREADS",
+        "ERA#CUP",
+        "TON#TOY"
+      ],
+      "clues": {
+        "PEN": "Ink holder",
+        "ATE": "Gobbled",
+        "AGE": "Get on in years",
+        "ION": "Battery particle",
+        "LOWERED": "Brought down",
+        "SPREADS": "Butter and jam",
+        "ERA": "Long period",
+        "CUP": "Mug",
+        "TON": "Heavy weight",
+        "TOY": "Teddy bear, say",
+        "PAL": "Mate",
+        "SET": "Put down",
+        "EGO": "\"I\" in psychology",
+        "PRO": "Expert",
+        "NEW": "Brand-___",
+        "RAN": "Raced",
+        "EYE": "Calm centre of a storm",
+        "AIR": "Tune",
+        "ACT": "Perform",
+        "TOE": "Foot digit",
+        "DUO": "Pair",
+        "END": "Finish line",
+        "SPY": "Snoop"
+      }
+    },
+    {
+      "id": "feed-0052",
+      "title": "Walk in the Park",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "FED#LOT",
+        "AGO#AIR",
+        "NOTABLY",
+        "###S###",
+        "WALKERS",
+        "ICE#RAP",
+        "NET#ANY"
+      ],
+      "clues": {
+        "FED": "Gave food to",
+        "LOT": "Car park",
+        "AGO": "Before now",
+        "AIR": "Atmosphere",
+        "NOTABLY": "Especially",
+        "WALKERS": "Hikers",
+        "ICE": "Hockey surface",
+        "RAP": "Tap sharply",
+        "NET": "Fishing tool",
+        "ANY": "Whichever",
+        "FAN": "Supporter",
+        "WIN": "Victory",
+        "EGO": "Self-importance",
+        "ACE": "Flying ___ (top pilot)",
+        "DOT": "Speck",
+        "LET": "Allowed",
+        "ASK": "Request",
+        "LAB": "Science room",
+        "ERA": "Times",
+        "OIL": "Crude ___",
+        "RAN": "Flowed",
+        "TRY": "Have a go",
+        "SPY": "Catch sight of"
+      }
+    },
+    {
+      "id": "feed-0053",
+      "title": "Breakfast Table",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "SET#JOB",
+        "AGE#ERA",
+        "TOASTER",
+        "###U###",
+        "POINTER",
+        "OWN#ONE",
+        "TEN#ODD"
+      ],
+      "clues": {
+        "SET": "Prepare, as a table",
+        "JOB": "Work",
+        "AGE": "Ripen",
+        "ERA": "Period",
+        "TOASTER": "Kitchen gadget for bread",
+        "POINTER": "Hunting dog, or a hint",
+        "OWN": "Have",
+        "ONE": "Single unit",
+        "TEN": "Dozen minus two",
+        "ODD": "Peculiar",
+        "SAT": "Rested",
+        "POT": "Saucepan",
+        "EGO": "Conceit",
+        "OWE": "Have debts",
+        "TEA": "Afternoon drink",
+        "INN": "Roadside lodge",
+        "SUN": "Star at the centre of our solar system",
+        "JET": "Plane",
+        "TOO": "As well",
+        "ORE": "Raw material from a mine",
+        "END": "Close",
+        "BAR": "Counter",
+        "RED": "Crimson"
+      }
+    },
+    {
+      "id": "feed-0054",
+      "title": "Housing",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "NOT#BAY",
+        "ERA#ICE",
+        "TENANTS",
+        "###T###",
+        "SPHERES",
+        "PIE#AGO",
+        "ANY#WON"
+      ],
+      "clues": {
+        "NOT": "By no means",
+        "BAY": "___ window",
+        "ERA": "Epoch",
+        "ICE": "Put frosting on a cake",
+        "TENANTS": "Renters",
+        "SPHERES": "Balls",
+        "PIE": "Mince ___",
+        "AGO": "Past",
+        "ANY": "At all",
+        "WON": "Came first",
+        "NET": "Profit after costs",
+        "SPA": "Steam room place",
+        "ORE": "Iron source",
+        "PIN": "Brooch",
+        "TAN": "Beach glow",
+        "HEY": "\"Oi!\" (to get attention)",
+        "ATE": "Snacked",
+        "BIN": "Wheelie ___",
+        "RAW": "Unprocessed",
+        "ACT": "Law passed by Parliament",
+        "EGO": "Self",
+        "YES": "Very well",
+        "SON": "Male child"
+      }
+    },
+    {
+      "id": "feed-0055",
+      "title": "Brainstorm",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "DAY#TOY",
+        "EGO#OWE",
+        "NEURONS",
+        "###A###",
+        "SHOWERS",
+        "EAR#RAP",
+        "ATE#ANY"
+      ],
+      "clues": {
+        "DAY": "Twenty-four hours",
+        "TOY": "Game piece",
+        "EGO": "Big head, so to speak",
+        "OWE": "Be indebted",
+        "NEURONS": "Brain cells",
+        "SHOWERS": "Light rain",
+        "EAR": "Sense organ",
+        "RAP": "Knock",
+        "ATE": "Devoured",
+        "ANY": "Even one",
+        "DEN": "Lair",
+        "SEA": "Waves' home",
+        "AGE": "Lifetime",
+        "HAT": "Cap",
+        "YOU": "The person addressed",
+        "ORE": "Mine find",
+        "RAW": "Chilly and damp",
+        "TOO": "Excessively",
+        "ERA": "Age",
+        "OWN": "Admit",
+        "RAN": "Fled",
+        "YES": "Affirmative",
+        "SPY": "Mole"
+      }
+    },
+    {
+      "id": "feed-0056",
+      "title": "Flower Show",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "BAD#TAG",
+        "AGO#ORE",
+        "NEGLECT",
+        "###O###",
+        "FLOWERS",
+        "AID#RAP",
+        "RED#ANY"
+      ],
+      "clues": {
+        "BAD": "Rotten",
+        "TAG": "Price label",
+        "AGO": "Back then",
+        "ORE": "Mined material",
+        "NEGLECT": "Fail to care for",
+        "FLOWERS": "Bouquet",
+        "AID": "Support",
+        "RAP": "Knock on a door",
+        "RED": "Scarlet",
+        "ANY": "Some or all",
+        "BAN": "Bar",
+        "FAR": "Distant",
+        "AGE": "Grow up",
+        "LIE": "Fib",
+        "DOG": "Hound",
+        "ODD": "Strange",
+        "LOW": "Not high",
+        "TOE": "Shoe tip",
+        "ERA": "Chapter of history",
+        "ARC": "Rainbow shape",
+        "RAN": "Hurried",
+        "GET": "Understand",
+        "SPY": "Notice"
+      }
+    },
+    {
+      "id": "feed-0057",
+      "title": "Mixed Feelings",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "DEN#TOY",
+        "AGE#OWE",
+        "MOTIONS",
+        "###O###",
+        "SADNESS",
+        "PRO#RIP",
+        "ACT#ANY"
+      ],
+      "clues": {
+        "DEN": "Study",
+        "TOY": "Rocking horse, say",
+        "AGE": "Old ___",
+        "OWE": "Be obliged",
+        "MOTIONS": "Gestures",
+        "SADNESS": "Sorrow",
+        "PRO": "Upside",
+        "RIP": "Split",
+        "ACT": "Deed",
+        "ANY": "Whatever",
+        "DAM": "Beaver's barrier",
+        "SPA": "Health club",
+        "EGO": "Sense of self-worth",
+        "ARC": "Story ___",
+        "NET": "Catch",
+        "DOT": "Polka ___",
+        "ION": "Particle",
+        "TOO": "Very",
+        "ERA": "Period",
+        "OWN": "Personal",
+        "SIN": "Wrongdoing",
+        "YES": "Assent",
+        "SPY": "Undercover agent"
+      }
+    },
+    {
+      "id": "feed-0058",
+      "title": "Word for Word",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "TOY#HOP",
+        "OWE#ERA",
+        "ENSURED",
+        "###S###",
+        "LITERAL",
+        "ACE#EGO",
+        "PEN#DOG"
+      ],
+      "clues": {
+        "TOY": "Plaything",
+        "HOP": "Bunny's move",
+        "OWE": "Have a debt",
+        "ERA": "Age",
+        "ENSURED": "Made certain",
+        "LITERAL": "Word-for-word",
+        "ACE": "Hole in one",
+        "EGO": "Self",
+        "PEN": "Write",
+        "DOG": "Pet that barks",
+        "TOE": "Little piggy",
+        "LAP": "Drink like a cat",
+        "OWN": "Hold",
+        "ICE": "Frozen water",
+        "YES": "Very well",
+        "TEN": "Decade's years",
+        "USE": "Employ",
+        "HER": "She, as an object",
+        "RED": "Like a stop light",
+        "ORE": "Mine rock",
+        "AGO": "Long ___",
+        "PAD": "Launch ___",
+        "LOG": "Ship's diary"
+      }
+    },
+    {
+      "id": "feed-0059",
+      "title": "Day in Court",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "BAN#ASH",
+        "AGO#TEA",
+        "RETREAT",
+        "###A###",
+        "LAWYERS",
+        "ICE#RAP",
+        "PET#ANY"
+      ],
+      "clues": {
+        "BAN": "Outlaw",
+        "ASH": "Cigar remains",
+        "AGO": "Past",
+        "TEA": "Earl Grey, for one",
+        "RETREAT": "Peaceful getaway",
+        "LAWYERS": "Attorneys",
+        "ICE": "Freeze",
+        "RAP": "Knock on the door",
+        "PET": "Animal companion",
+        "ANY": "No matter which",
+        "BAR": "Legal profession",
+        "LIP": "Rim",
+        "AGE": "Epoch",
+        "ACE": "Tennis winner",
+        "NOT": "Negative word",
+        "WET": "Damp",
+        "RAY": "Sting___ (flat fish)",
+        "ATE": "Had lunch",
+        "ERA": "Age",
+        "SEA": "Open water",
+        "RAN": "Stood for election",
+        "HAT": "Bowler, say",
+        "SPY": "Watch secretly"
+      }
+    },
+    {
+      "id": "feed-0060",
+      "title": "Craft Fair",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "RAW#ASH",
+        "AGE#TIE",
+        "POTTERY",
+        "###A###",
+        "SPONSOR",
+        "PAD#ERA",
+        "AND#TEN"
+      ],
+      "clues": {
+        "RAW": "Unrefined",
+        "ASH": "Volcano dust",
+        "AGE": "Era",
+        "TIE": "Draw",
+        "POTTERY": "Clay crafts",
+        "SPONSOR": "Backer",
+        "PAD": "Writing block",
+        "ERA": "Time",
+        "AND": "Also",
+        "TEN": "Top score",
+        "RAP": "Rhyming music",
+        "SPA": "Place with a sauna",
+        "AGO": "Since",
+        "PAN": "Gold miner's tool",
+        "WET": "Not dry",
+        "ODD": "Not even",
+        "TAN": "Bronze colour",
+        "ATE": "Nibbled",
+        "SET": "Collection",
+        "SIR": "Knight's title",
+        "ORE": "Mined rock",
+        "HEY": "\"Excuse me!\"",
+        "RAN": "Sprinted"
+      }
+    },
+    {
+      "id": "feed-0061",
+      "title": "Novelty Act",
+      "difficulty": "hard",
+      "added": "2026-12-19",
+      "rows": [
+        "GAP#SPA",
+        "ICE#KIT",
+        "GENUINE",
+        "###S###",
+        "NOVELTY",
+        "ERA#OWE",
+        "TEN#GOT"
+      ],
+      "clues": {
+        "GAP": "Opening",
+        "SPA": "Massage place",
+        "ICE": "Glacier stuff",
+        "KIT": "Set of tools",
+        "GENUINE": "Real",
+        "NOVELTY": "Something new",
+        "ERA": "Period",
+        "OWE": "Be in debt",
+        "TEN": "One more than nine",
+        "GOT": "Obtained",
+        "GIG": "Music booking",
+        "NET": "Mesh",
+        "ACE": "Star player",
+        "ORE": "Mineral",
+        "PEN": "Fountain ___",
+        "VAN": "Removal vehicle",
+        "USE": "Utilize",
+        "SKI": "Slope glider",
+        "LOG": "Record",
+        "PIN": "Safety ___",
+        "TWO": "Couple",
+        "ATE": "Consumed",
+        "YET": "Still"
       }
     }
   ]

@@ -11,6 +11,8 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 
@@ -77,7 +79,7 @@ private val LightExtra = CrosswordColors(
     onSuccessContainer = Color(0xFF0B2E19),
     block = Color(0xFF1B1C1F),
     easy = Color(0xFF2E7D4F),
-    medium = Color(0xFFB86E00),
+    medium = Color(0xFF9A5C00),
     hard = Color(0xFFB3261E),
     confetti = listOf(
         Color(0xFF1F3A68), Color(0xFFFFB300), Color(0xFFE53935),
@@ -114,10 +116,19 @@ private val AppTypography = Typography().run {
     )
 }
 
+/**
+ * @param largeText makes all text 30% bigger, on top of the phone's own font-size setting.
+ *   The grid letters are sized to their squares, so they stay put.
+ */
 @Composable
-fun CrosswordTheme(content: @Composable () -> Unit) {
+fun CrosswordTheme(largeText: Boolean = false, content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
-    CompositionLocalProvider(LocalCrosswordColors provides if (dark) DarkExtra else LightExtra) {
+    val base = LocalDensity.current
+    val density = if (largeText) Density(base.density, base.fontScale * 1.3f) else base
+    CompositionLocalProvider(
+        LocalCrosswordColors provides if (dark) DarkExtra else LightExtra,
+        LocalDensity provides density,
+    ) {
         MaterialTheme(
             colorScheme = if (dark) Dark else Light,
             typography = AppTypography,

@@ -1,23 +1,28 @@
 package com.stevenhorner.crossword.ui
 
 import android.app.Application
+import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.stevenhorner.crossword.BuildConfig
 import com.stevenhorner.crossword.data.ProgressStore
+import com.stevenhorner.crossword.data.PuzzlePicker
 import com.stevenhorner.crossword.data.PuzzleRepository
+import com.stevenhorner.crossword.data.Settings
+import com.stevenhorner.crossword.data.SettingsStore
 import com.stevenhorner.crossword.game.CrosswordGame
 import com.stevenhorner.crossword.game.GameState
 import com.stevenhorner.crossword.game.Scope
+import com.stevenhorner.crossword.model.Difficulty
 import com.stevenhorner.crossword.model.Entry
 import com.stevenhorner.crossword.model.Layout
 import com.stevenhorner.crossword.model.Puzzle
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.File
 import java.time.LocalDate
@@ -31,8 +36,19 @@ data class PuzzleSummary(
     val letters: String,
 )
 
+/** One level's button on the home screen. */
+data class LevelInfo(val difficulty: Difficulty, val solved: Int, val total: Int, val next: Puzzle?, val resuming: Boolean)
+
+/** Today's puzzle on the home screen. */
+data class DailyInfo(val puzzle: Puzzle, val started: Boolean, val solved: Boolean)
+
+data class HomeInfo(val daily: DailyInfo?, val levels: List<LevelInfo>)
+
+enum class Screen { HOME, ALL_PUZZLES }
+
 class CrosswordViewModel(app: Application) : AndroidViewModel(app) {
     private val store = ProgressStore(app)
+    private val settingsStore = SettingsStore(app)
     private val repository = PuzzleRepository(
         cacheFile = File(app.filesDir, "feed.json"),
         download = { PuzzleRepository.httpGet(BuildConfig.FEED_URL) },
@@ -40,13 +56,11 @@ class CrosswordViewModel(app: Application) : AndroidViewModel(app) {
 
     val puzzles: StateFlow<List<Puzzle>> = repository.puzzles
 
-    /** True only while a pull-to-refresh is running; the launch-time check stays silent. */
-    private val _userRefreshing = MutableStateFlow(false)
-    val userRefreshing: StateFlow<Boolean> = _userRefreshing.asStateFlow()
+    private val _settings = MutableStateFlow(settingsStore.load())
+    val settings: StateFlow<Settings> = _settings.asStateFlow()
 
-    /** One-off messages for the list screen, e.g. "2 new puzzles". */
-    private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
-    val messages: SharedFlow<String> = _messages.asSharedFlow()
+    private val _screen = MutableStateFlow(Screen.HOME)
+    val screen: StateFlow<Screen> = _screen.asStateFlow()
 
     var game: CrosswordGame? = null
         private set
@@ -54,33 +68,79 @@ class CrosswordViewModel(app: Application) : AndroidViewModel(app) {
     private val _state = MutableStateFlow<GameState?>(null)
     val state: StateFlow<GameState?> = _state.asStateFlow()
 
-    /** Bumped whenever progress is saved, so the list can refresh. */
+    /** Bumped whenever progress is saved, so the lists can refresh. */
     private val _revision = MutableStateFlow(0)
     val revision: StateFlow<Int> = _revision.asStateFlow()
 
+    val home: StateFlow<HomeInfo> = combine(puzzles, _revision) { p, _ -> buildHome(p) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, buildHome(puzzles.value))
+
+    private var lastFeedCheck = 0L
+
     init {
         repository.loadCached()
-        refreshFeed(userRequested = false)
     }
 
-    /** Checks the feed for new puzzles. Only a pull-to-refresh reports failures to the player. */
-    fun refreshFeed(userRequested: Boolean) {
+    /**
+     * Quietly checks the feed for new puzzles, at most every 15 minutes. New puzzles simply
+     * show up in the counts; nothing pops up either way.
+     */
+    fun refreshFeed() {
+        val now = SystemClock.elapsedRealtime()
+        if (lastFeedCheck != 0L && now - lastFeedCheck < 15 * 60_000) return
+        lastFeedCheck = now
         viewModelScope.launch {
-            if (userRequested) _userRefreshing.value = true
-            val added = try {
-                repository.refresh()
-            } finally {
-                if (userRequested) _userRefreshing.value = false
-            }
-            when {
-                added == null && userRequested -> _messages.tryEmit("Couldn't check for new puzzles")
-                added != null && added > 0 -> _messages.tryEmit(if (added == 1) "1 new puzzle added" else "$added new puzzles added")
-                added == 0 && userRequested -> _messages.tryEmit("You're up to date")
-            }
+            if (repository.refresh() == null) lastFeedCheck = 0L // try again next time
         }
     }
 
+    // ---- Settings ----
+
+    private fun updateSettings(f: (Settings) -> Settings) {
+        val next = f(_settings.value)
+        _settings.value = next
+        settingsStore.save(next)
+    }
+
+    fun setLargeText(on: Boolean) = updateSettings { it.copy(largeText = on) }
+    fun setShowTimer(on: Boolean) = updateSettings { it.copy(showTimer = on) }
+    fun markHelpSeen() = updateSettings { it.copy(seenHelp = true) }
+
+    // ---- Navigation ----
+
+    fun showAllPuzzles() { _screen.value = Screen.ALL_PUZZLES }
+    fun showHome() { _screen.value = Screen.HOME }
+
+    // ---- Puzzle choice ----
+
     private fun puzzle(id: String): Puzzle? = puzzles.value.firstOrNull { it.id == id }
+
+    private fun status(id: String): PuzzlePicker.Status? {
+        val s = store.load(id) ?: return null
+        return PuzzlePicker.Status(started = s.letters.any { it != ' ' && it != '#' }, solved = s.solved)
+    }
+
+    private fun buildHome(all: List<Puzzle>): HomeInfo {
+        val statuses = all.associate { it.id to status(it.id) }
+        val levels = Difficulty.entries.map { d ->
+            val group = all.filter { it.difficulty == d }
+            val next = PuzzlePicker.nextIn(d, all, statuses::get)
+            LevelInfo(
+                difficulty = d,
+                solved = group.count { statuses[it.id]?.solved == true },
+                total = group.size,
+                next = next,
+                resuming = next != null && statuses[next.id]?.started == true,
+            )
+        }
+        val today = LocalDate.now()
+        val daily = PuzzlePicker.daily(today, settingsStore.daily, all, statuses::get)?.let { p ->
+            if (settingsStore.daily != today to p.id) settingsStore.daily = today to p.id
+            val st = statuses[p.id]
+            DailyInfo(p, started = st?.started == true, solved = st?.solved == true)
+        }
+        return HomeInfo(daily, levels)
+    }
 
     fun summary(puzzle: Puzzle): PuzzleSummary? {
         val s = store.load(puzzle.id) ?: return null
@@ -96,21 +156,24 @@ class CrosswordViewModel(app: Application) : AndroidViewModel(app) {
         return fresh && (summary == null || summary.progress == 0f)
     }
 
-    fun solvedCount(): Int = puzzles.value.count { store.load(it.id)?.solved == true }
+    /** Solved and total puzzles at the same level as [puzzleId]. */
+    fun levelProgress(puzzleId: String): Pair<Int, Int> {
+        val level = puzzle(puzzleId)?.difficulty ?: return 0 to 0
+        val group = puzzles.value.filter { it.difficulty == level }
+        return group.count { store.load(it.id)?.solved == true } to group.size
+    }
 
-    /** The next unsolved puzzle after [currentId], wrapping around; null if all are solved. */
-    fun nextUnsolvedId(currentId: String): String? {
-        val all = puzzles.value
-        val start = all.indexOfFirst { it.id == currentId }
-        return (1..all.size).map { all[(start + it).mod(all.size)] }
-            .firstOrNull { it.id != currentId && store.load(it.id)?.solved != true }?.id
+    /** The next puzzle at the same level as [currentId], or null if that level is finished. */
+    fun nextInLevel(currentId: String): Puzzle? {
+        val level = puzzle(currentId)?.difficulty ?: return null
+        return PuzzlePicker.nextIn(level, puzzles.value, ::status, exclude = currentId)
     }
 
     fun openNext() {
         val current = _state.value?.puzzleId ?: return
-        val next = nextUnsolvedId(current) ?: return
+        val next = nextInLevel(current) ?: return
         close()
-        open(next)
+        open(next.id)
     }
 
     fun open(puzzleId: String) {
@@ -127,6 +190,8 @@ class CrosswordViewModel(app: Application) : AndroidViewModel(app) {
         game = null
         _revision.value++
     }
+
+    // ---- Playing ----
 
     private inline fun update(f: CrosswordGame.(GameState) -> GameState) {
         val g = game ?: return
@@ -145,9 +210,22 @@ class CrosswordViewModel(app: Application) : AndroidViewModel(app) {
     fun backspace() = update { backspace(it) }
     fun nextEntry() = update { nextEntry(it, 1) }
     fun prevEntry() = update { nextEntry(it, -1) }
-    fun check(scope: Scope) = update { check(it, scope) }
     fun reveal(scope: Scope) = update { reveal(it, scope) }
     fun reset() = update { reset(it) }
+
+    /** Marks wrong letters in the whole puzzle and returns a plain-English result. */
+    fun checkPuzzle(): String {
+        update { check(it, Scope.PUZZLE) }
+        val s = _state.value ?: return ""
+        val filled = s.letters.count { it != ' ' && it != '#' }
+        val wrong = s.wrong.size
+        return when {
+            filled == 0 -> "Fill in some letters first, then tap Check."
+            wrong == 0 -> "Everything you've filled in so far is right."
+            wrong == 1 -> "1 letter isn't right yet. It's marked in red."
+            else -> "$wrong letters aren't right yet. They're marked in red."
+        }
+    }
 
     /** Called once per second while the puzzle screen is visible. */
     fun tick() = update { if (it.solved) it else it.copy(elapsedSeconds = it.elapsedSeconds + 1) }

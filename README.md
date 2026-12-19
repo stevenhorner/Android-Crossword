@@ -3,23 +3,35 @@
 A crossword puzzle app for Android, built with Kotlin and Jetpack Compose.
 
 <p align="center">
-  <img src="docs/screenshots/list.png" width="200" alt="Puzzle list with a progress ring, puzzles grouped by difficulty, and star ratings">
-  <img src="docs/screenshots/playing.png" width="200" alt="Solving a 5×5 puzzle: the current word is highlighted, with its clue shown above the keyboard">
-  <img src="docs/screenshots/celebration.png" width="200" alt="The celebration after a perfect solve, with confetti, three stars and the solve time">
+  <img src="docs/screenshots/home.png" width="200" alt="Home screen: today's puzzle at the top, then big Easy, Medium and Hard buttons showing how many are done">
+  <img src="docs/screenshots/how-to-play.png" width="200" alt="The How to play card shown the first time the app opens, with four short illustrated steps">
+  <img src="docs/screenshots/playing.png" width="200" alt="Solving a 5×5 puzzle after tapping Check: wrong letters are red and a message says how many">
   <img src="docs/screenshots/dark.png" width="200" alt="A 7×7 puzzle in dark mode">
 </p>
 
+Designed to be simple and clear for anyone, including people who don't use many apps.
+
 ## Features
 
-- 25 built-in puzzles (19 quick 5×5 minis and 6 bigger 7×7 grids), plus more downloaded from a puzzle feed, grouped into Easy, Medium and Hard
-- Tap a square to select it; tap it again (or the clue bar) to switch between Across and Down
-- Clue bar with previous/next arrows, plus full Across and Down clue lists (tap a clue to jump to it)
-- On-screen keyboard; hardware keyboards work too (letters, Backspace, Tab/Enter for next clue, Space to switch direction)
-- Typing skips filled squares and moves to the next unfinished word
-- Check or reveal a letter, word or the whole puzzle; wrong letters are marked in red with a corner dot
-- Timer that pauses when the app is in the background
-- A celebration when you finish: the grid ripples green, then confetti, a star rating (3 stars with no reveals) and your stats, with a button straight to the next puzzle
-- Progress saves automatically; the puzzle list shows a progress ring, a thumbnail of each grid, and your stars
+- **Simple home screen:** one "Today's puzzle" button, then big Easy, Medium and Hard buttons. Each
+  opens the next unfinished puzzle at that level, so there's no long list to scroll through. A puzzle
+  you've started is waiting for you next time. "See all puzzles" is there for anyone who wants to replay one.
+- **Today's puzzle:** a new puzzle each day, picked from ones you haven't started
+- **How to play:** a short illustrated guide the first time the app opens, available again from Help
+- **Check:** marks wrong letters in red and says in plain words how many there are, without giving
+  answers away
+- **Help:** show a letter, an answer or the whole puzzle, or start again. Each asks first, so a stray
+  tap never spoils a puzzle.
+- **Settings:** a "Larger text" switch (on top of the phone's own text size), and an optional timer,
+  off by default
+- Big keys with high contrast, and a short buzz on each tap
+- 25 built-in puzzles plus more from an online puzzle feed, checked for quietly whenever the app
+  opens. New puzzles simply appear in the counts.
+- Tap a square to select it; tap it again (or the clue) to switch between Across and Down
+- Typing skips filled squares and moves to the next unfinished word; hardware keyboards work too
+- A celebration when you finish: the grid ripples green, then confetti and a star rating
+  (3 stars with no letters shown), with a button straight to the next puzzle at the same level
+- Progress saves automatically
 - Light and dark themes
 
 ## Building
