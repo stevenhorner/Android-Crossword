@@ -3,9 +3,11 @@
 The app downloads `feed.json` from this folder on the `main` branch each time it opens, and adds
 those puzzles to the ones built into the app. **Adding a puzzle here needs no new app build.**
 
-- Players see new puzzles the next time they open the app, or straight away if they pull down on
-  the puzzle list. GitHub caches the file for about 5 minutes, so allow a few minutes after merging.
-- Puzzles added in the last 14 days show a **NEW** badge until the player starts them.
+- The app checks for new puzzles quietly whenever it's opened (at most every 15 minutes), and new
+  puzzles simply appear in the level counts. GitHub caches the file for about 5 minutes, so allow a
+  few minutes after merging.
+- On the "All puzzles" screen, puzzles added in the last 14 days show a **NEW** badge until the
+  player starts them.
 - The app keeps the last downloaded feed, so feed puzzles still work offline.
 - If a puzzle in the feed is broken, the app skips just that puzzle. If the whole file is broken,
   the app keeps using the last good copy.
@@ -23,7 +25,8 @@ those puzzles to the ones built into the app. **Adding a puzzle here needs no ne
    Shapes: `mini-corners`, `mini-diagonal`, `mini-cross` (5×5) and `big-plus` (7×7), or your own
    like `"#..../...../...../...../....#"`. Run it again for a different fill. Read the words before
    using them, and pass `--avoid word1,word2` to leave out any you don't like.
-2. Write a clue for every answer, replacing each `TODO`.
+2. Write a clue for every answer, replacing each `TODO`. Use British spelling and wording
+   ("colour", "mum", "petrol").
 3. Open a pull request. The **Tests** check validates every puzzle and tells you exactly what's
    wrong if anything is. Merge it once the check passes.
 
@@ -57,7 +60,7 @@ choose "Create a new branch and start a pull request".
 | `id` | Unique and **never changed**: players' progress is saved against it. Use the next `feed-NNNN`. |
 | `title` | Shown on the puzzle list. |
 | `difficulty` | `easy`, `medium` or `hard`. |
-| `added` | The date you publish it (`YYYY-MM-DD`). Drives the NEW badge. |
+| `added` | The date you publish it (`YYYY-MM-DD`). Drives the NEW badge on the "All puzzles" screen. |
 | `rows` | The solution grid, one string per row, all the same length (3 to 15). Letters `A`–`Z`, `#` for black squares. Every white square must be part of a word of 2+ letters. |
 | `clues` | One entry per answer, keyed by the answer word. Each answer may appear only once in a puzzle. |
 
